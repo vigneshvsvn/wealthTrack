@@ -1,0 +1,471 @@
+{
+  "users": [
+    {
+      "id": "USR001",
+      "firstName": "Vigneshkumar",
+      "lastName": "Gnanasekaran",
+      "email": "vignesh@example.com",
+      "password": "Password@123",
+      "role": "USER",
+      "status": "ACTIVE",
+      "currency": "INR",
+      "createdAt": "2026-01-15T10:00:00Z"
+    },
+    {
+      "id": "USR002",
+      "firstName": "Admin",
+      "lastName": "User",
+      "email": "admin@wealthtrack.com",
+      "password": "Admin@123",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "currency": "INR",
+      "createdAt": "2026-01-10T08:00:00Z"
+    },
+    {
+      "firstName": "Vicky",
+      "lastName": "Test",
+      "email": "vickytest@example.com",
+      "password": "Password@123",
+      "role": "USER",
+      "status": "INACTIVE",
+      "currency": "INR",
+      "createdAt": "2026-08-19T15:16:49.983Z",
+      "id": "May3ExgTXek"
+    }
+  ],
+  "categories": [
+    {
+      "id": "CAT001",
+      "name": "Food",
+      "type": "EXPENSE",
+      "icon": "Utensils",
+      "isActive": true
+    },
+    {
+      "id": "CAT002",
+      "name": "Transport",
+      "type": "EXPENSE",
+      "icon": "Car",
+      "isActive": true
+    },
+    {
+      "id": "CAT003",
+      "name": "Housing",
+      "type": "EXPENSE",
+      "icon": "House",
+      "isActive": true
+    },
+    {
+      "id": "CAT004",
+      "name": "Utilities",
+      "type": "EXPENSE",
+      "icon": "Zap",
+      "isActive": true
+    },
+    {
+      "id": "CAT005",
+      "name": "Entertainment",
+      "type": "EXPENSE",
+      "icon": "Gamepad2",
+      "isActive": true
+    },
+    {
+      "id": "CAT006",
+      "name": "Shopping",
+      "type": "EXPENSE",
+      "icon": "ShoppingBag",
+      "isActive": true
+    },
+    {
+      "id": "CAT007",
+      "name": "Healthcare",
+      "type": "EXPENSE",
+      "icon": "HeartPulse",
+      "isActive": true
+    },
+    {
+      "id": "CAT008",
+      "name": "Education",
+      "type": "EXPENSE",
+      "icon": "GraduationCap",
+      "isActive": true
+    },
+    {
+      "id": "CAT009",
+      "name": "Travel",
+      "type": "EXPENSE",
+      "icon": "Plane",
+      "isActive": true
+    },
+    {
+      "id": "CAT010",
+      "name": "Investment",
+      "type": "SAVING",
+      "icon": "TrendingUp",
+      "isActive": true
+    },
+    {
+      "id": "CAT011",
+      "name": "Salary",
+      "type": "INCOME",
+      "icon": "Wallet",
+      "isActive": true
+    },
+    {
+      "id": "CAT012",
+      "name": "Freelance",
+      "type": "INCOME",
+      "icon": "Briefcase",
+      "isActive": true
+    },
+    {
+      "id": "CAT013",
+      "name": "Other",
+      "type": "EXPENSE",
+      "icon": "CircleDollarSign",
+      "isActive": true
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TXN001",
+      "userId": "USR001",
+      "type": "INCOME",
+      "amount": 85000,
+      "categoryId": "CAT011",
+      "date": "2026-08-01",
+      "note": "Monthly Salary",
+      "createdAt": "2026-08-01T09:00:00Z"
+    },
+    {
+      "id": "TXN002",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 12500,
+      "categoryId": "CAT003",
+      "date": "2026-08-02",
+      "note": "Monthly Rent",
+      "createdAt": "2026-08-02T09:15:00Z"
+    },
+    {
+      "id": "TXN003",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 850,
+      "categoryId": "CAT001",
+      "date": "2026-08-03",
+      "note": "Grocery Shopping",
+      "createdAt": "2026-08-03T11:00:00Z"
+    },
+    {
+      "id": "TXN004",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 420,
+      "categoryId": "CAT002",
+      "date": "2026-08-04",
+      "note": "Fuel",
+      "createdAt": "2026-08-04T08:30:00Z"
+    },
+    {
+      "id": "TXN005",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 1200,
+      "categoryId": "CAT005",
+      "date": "2026-08-05",
+      "note": "Movie and Dinner",
+      "createdAt": "2026-08-05T19:00:00Z"
+    },
+    {
+      "id": "TXN006",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 950,
+      "categoryId": "CAT001",
+      "date": "2026-08-07",
+      "note": "Restaurant",
+      "createdAt": "2026-08-07T20:00:00Z"
+    },
+    {
+      "id": "TXN007",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 2800,
+      "categoryId": "CAT006",
+      "date": "2026-08-08",
+      "note": "Online Shopping",
+      "createdAt": "2026-08-08T14:00:00Z"
+    },
+    {
+      "id": "TXN008",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 650,
+      "categoryId": "CAT004",
+      "date": "2026-08-10",
+      "note": "Electricity Bill",
+      "createdAt": "2026-08-10T10:00:00Z"
+    },
+    {
+      "id": "TXN009",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 600,
+      "categoryId": "CAT001",
+      "date": "2026-08-11",
+      "note": "Lunch",
+      "createdAt": "2026-08-11T13:00:00Z"
+    },
+    {
+      "id": "TXN010",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 3000,
+      "categoryId": "CAT010",
+      "date": "2026-08-12",
+      "note": "Monthly Investment",
+      "createdAt": "2026-08-12T09:00:00Z"
+    },
+    {
+      "id": "TXN011",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 750,
+      "categoryId": "CAT002",
+      "date": "2026-08-13",
+      "note": "Cab",
+      "createdAt": "2026-08-13T17:30:00Z"
+    },
+    {
+      "id": "TXN012",
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 1500,
+      "categoryId": "CAT001",
+      "date": "2026-08-14",
+      "note": "Weekend Dining",
+      "createdAt": "2026-08-14T20:30:00Z"
+    },
+    {
+      "id": "TXN013",
+      "userId": null,
+      "type": "INCOME",
+      "amount": 65000,
+      "categoryId": "CAT011",
+      "date": "2026-08-01",
+      "note": "Monthly Salary",
+      "createdAt": "2026-08-01T09:00:00Z"
+    },
+    {
+      "id": "TXN014",
+      "userId": null,
+      "type": "EXPENSE",
+      "amount": 10000,
+      "categoryId": "CAT003",
+      "date": "2026-08-02",
+      "note": "Rent",
+      "createdAt": "2026-08-02T09:00:00Z"
+    },
+    {
+      "id": "TXN015",
+      "userId": null,
+      "type": "EXPENSE",
+      "amount": 4500,
+      "categoryId": "CAT001",
+      "date": "2026-08-06",
+      "note": "Groceries",
+      "createdAt": "2026-08-06T12:00:00Z"
+    },
+    {
+      "id": "TXN016",
+      "userId": null,
+      "type": "EXPENSE",
+      "amount": 1500,
+      "categoryId": "CAT002",
+      "date": "2026-08-09",
+      "note": "Transport",
+      "createdAt": "2026-08-09T10:00:00Z"
+    },
+    {
+      "userId": "USR001",
+      "type": "INCOME",
+      "amount": 1000,
+      "categoryId": "CAT011",
+      "date": "2026-08-23",
+      "note": "Bouse",
+      "createdAt": "2026-08-23T07:21:13.486Z",
+      "id": "5Yr4P4EkKL8"
+    },
+    {
+      "userId": "May3ExgTXek",
+      "type": "INCOME",
+      "amount": 50000,
+      "categoryId": "CAT011",
+      "date": "2026-08-23",
+      "note": "",
+      "createdAt": "2026-08-23T08:34:11.837Z",
+      "id": "x7OAQxA03Js"
+    },
+    {
+      "userId": "USR001",
+      "type": "INCOME",
+      "amount": 10000,
+      "categoryId": "CAT012",
+      "date": "2025-12-23",
+      "note": "Website Update",
+      "createdAt": "2026-08-23T09:10:52.022Z",
+      "id": "Zk3G9YUqaxs"
+    },
+    {
+      "userId": "USR001",
+      "type": "INCOME",
+      "amount": 10000,
+      "categoryId": "CAT012",
+      "date": "2026-07-16",
+      "note": "",
+      "createdAt": "2026-08-23T09:18:44.375Z",
+      "id": "s5DUCkd-NAc"
+    },
+    {
+      "id": "pEsm7EbvcJ0",
+      "userId": "USR001",
+      "type": "SAVINGS",
+      "amount": 2000,
+      "categoryId": "CAT-SAVINGS",
+      "savingsGoalId": "GOAL001",
+      "date": "2026-08-22",
+      "description": "Saving for Emergency Fund",
+      "createdAt": "2026-08-23T12:10:03.847Z"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "BDG001",
+      "userId": "USR001",
+      "categoryId": "CAT001",
+      "month": "2026-08",
+      "limit": 5000
+    },
+    {
+      "id": "BDG002",
+      "userId": "USR001",
+      "categoryId": "CAT002",
+      "month": "2026-08",
+      "limit": 3000
+    },
+    {
+      "userId": "USR001",
+      "categoryId": "CAT003",
+      "month": "2026-08",
+      "limit": 12501,
+      "id": "BDG003"
+    },
+    {
+      "id": "BDG004",
+      "userId": "USR001",
+      "categoryId": "CAT004",
+      "month": "2026-08",
+      "limit": 2000
+    },
+    {
+      "id": "BDG005",
+      "userId": "USR001",
+      "categoryId": "CAT005",
+      "month": "2026-08",
+      "limit": 2500
+    },
+    {
+      "id": "BDG006",
+      "userId": "USR001",
+      "categoryId": "CAT006",
+      "month": "2026-08",
+      "limit": 3000
+    },
+    {
+      "id": "BDG007",
+      "userId": "USR001",
+      "categoryId": "CAT007",
+      "month": "2026-08",
+      "limit": 2000
+    },
+    {
+      "id": "BDG008",
+      "userId": null,
+      "categoryId": "CAT001",
+      "month": "2026-08",
+      "limit": 4000
+    },
+    {
+      "id": "BDG009",
+      "userId": null,
+      "categoryId": "CAT002",
+      "month": "2026-08",
+      "limit": 2500
+    },
+    {
+      "userId": "USR001",
+      "categoryId": "CAT010",
+      "month": "2026-08",
+      "limit": 4997,
+      "id": "oVFMa1KzvKo"
+    }
+  ],
+  "savingsGoals": [
+    {
+      "id": "GOAL001",
+      "userId": "USR001",
+      "name": "Emergency Fund",
+      "targetAmount": 200000,
+      "currentAmount": 75000,
+      "targetDate": "2027-12-31",
+      "status": "ACTIVE",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": "GOAL002",
+      "userId": "USR001",
+      "name": "Family Vacation",
+      "targetAmount": 100000,
+      "currentAmount": 42000,
+      "targetDate": "2027-05-31",
+      "status": "ACTIVE",
+      "createdAt": "2026-03-01T10:00:00Z"
+    },
+    {
+      "id": "GOAL003",
+      "userId": "USR001",
+      "name": "New Laptop",
+      "targetAmount": 120000,
+      "currentAmount": 90000,
+      "targetDate": "2026-12-31",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-15T10:00:00Z"
+    },
+    {
+      "id": "GOAL004",
+      "userId": null,
+      "name": "Emergency Fund",
+      "targetAmount": 150000,
+      "currentAmount": 50000,
+      "targetDate": "2027-12-31",
+      "status": "ACTIVE",
+      "createdAt": "2026-02-10T10:00:00Z"
+    }
+  ],
+  "savingsContributions": [
+    {
+      "id": "xj2iXSutkK0",
+      "userId": "USR001",
+      "goalId": "GOAL001",
+      "savingsGoalId": "GOAL001",
+      "transactionId": "pEsm7EbvcJ0",
+      "amount": 2000,
+      "date": "2026-08-22",
+      "note": "Saving for Emergency Fund",
+      "createdAt": "2026-08-23T12:10:03.884Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
