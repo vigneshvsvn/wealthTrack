@@ -123,13 +123,6 @@ function Savings() {
       state.transactions?.loading ?? false
   );
 
-  const transactionOperationLoading =
-    useSelector(
-      (state) =>
-        state.transactions
-          ?.operationLoading ?? false
-    );
-
   /* ============================================================
      LOCAL SAVINGS STATE
   ============================================================ */
@@ -664,7 +657,7 @@ function Savings() {
   };
 
   const closeGoalModal = () => {
-    if (savingOperation) return;
+    if (operationLoading) return;
 
     setShowGoalModal(false);
     setEditingGoal(null);
@@ -694,6 +687,7 @@ function Savings() {
     event
   ) => {
     event.preventDefault();
+    let shouldCloseModal = false;
 
     const name =
       goalForm.name.trim();
@@ -777,7 +771,7 @@ function Savings() {
         );
       }
 
-      closeGoalModal();
+      shouldCloseModal = true;
     } catch (err) {
       console.error(
         "Goal operation failed:",
@@ -794,6 +788,11 @@ function Savings() {
       setOperationLoading(
         false
       );
+
+      if (shouldCloseModal) {
+        setShowGoalModal(false);
+        setEditingGoal(null);
+      }
     }
   };
 
@@ -894,7 +893,7 @@ function Savings() {
   const closeContributionModal =
     () => {
       if (
-        savingOperationLoading
+        operationLoading
       )
         return;
 

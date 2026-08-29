@@ -32,6 +32,17 @@
       "currency": "INR",
       "createdAt": "2026-08-19T15:16:49.983Z",
       "id": "May3ExgTXek"
+    },
+    {
+      "firstName": "vignesh",
+      "lastName": "kumar",
+      "email": "vigneshkumar@gmail.com",
+      "password": "Password@123",
+      "role": "USER",
+      "status": "INACTIVE",
+      "currency": "INR",
+      "createdAt": "2026-08-29T13:21:03.652Z",
+      "id": "nvTG03NAdHA"
     }
   ],
   "categories": [
@@ -358,6 +369,139 @@
       "note": "",
       "createdAt": "2026-08-24T15:22:38.476Z",
       "id": "lQ7EcG0aCSM"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "type": "INCOME",
+      "amount": 50000,
+      "categoryId": "CAT011",
+      "date": "2026-08-29",
+      "note": "",
+      "createdAt": "2026-08-29T12:49:47.393Z",
+      "id": "1orhYMVLWvE"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "type": "EXPENSE",
+      "amount": 1000,
+      "categoryId": "CAT008",
+      "date": "2026-08-31",
+      "note": "Tutiion Fee",
+      "createdAt": "2026-08-29T12:50:27.316Z",
+      "id": "V3Zf_biuu1A"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "type": "EXPENSE",
+      "amount": 500,
+      "categoryId": "CAT002",
+      "date": "2026-08-29",
+      "note": "",
+      "createdAt": "2026-08-29T12:51:45.807Z",
+      "id": "PbsMbDKD7P4"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "type": "EXPENSE",
+      "amount": 2000,
+      "categoryId": "CAT002",
+      "date": "2026-08-30",
+      "note": "",
+      "createdAt": "2026-08-29T12:52:11.127Z",
+      "id": "68atgxwPAtQ"
+    },
+    {
+      "id": "9rCKRGJkxjQ",
+      "userId": "nAvKWHPR1D0",
+      "type": "SAVINGS",
+      "amount": 5000,
+      "categoryId": "CAT-SAVINGS",
+      "savingsGoalId": "YR37LB3PcNQ",
+      "date": "2026-08-29",
+      "description": "Saving for Emergency Fund",
+      "createdAt": "2026-08-29T13:06:06.496Z"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "type": "EXPENSE",
+      "amount": 5000,
+      "categoryId": "CAT001",
+      "date": "2026-08-29",
+      "note": "",
+      "createdAt": "2026-08-29T13:06:46.418Z",
+      "id": "2lCy32QFZ3w"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "type": "EXPENSE",
+      "amount": 432.98,
+      "categoryId": "CAT003",
+      "date": "2026-08-29",
+      "note": "Rent",
+      "createdAt": "2026-08-29T13:07:22.520Z",
+      "id": "EXRD2gR9byg"
+    },
+    {
+      "userId": "nvTG03NAdHA",
+      "type": "INCOME",
+      "amount": 60000,
+      "categoryId": "CAT011",
+      "date": "2026-08-29",
+      "note": "Salary",
+      "createdAt": "2026-08-29T13:27:18.827Z",
+      "id": "SLEFG1R_W8Q"
+    },
+    {
+      "userId": "nvTG03NAdHA",
+      "type": "INCOME",
+      "amount": 1000,
+      "categoryId": "CAT012",
+      "date": "2026-08-29",
+      "note": "Freelance Training",
+      "createdAt": "2026-08-29T13:28:18.128Z",
+      "id": "aaUvYTR9qMc"
+    },
+    {
+      "userId": "nvTG03NAdHA",
+      "type": "EXPENSE",
+      "amount": 5000,
+      "categoryId": "CAT003",
+      "date": "2026-08-29",
+      "note": "Rent",
+      "createdAt": "2026-08-29T13:28:51.061Z",
+      "id": "1m564dwmSdU"
+    },
+    {
+      "userId": "nvTG03NAdHA",
+      "type": "EXPENSE",
+      "amount": 3000,
+      "categoryId": "CAT002",
+      "date": "2026-08-29",
+      "note": "Auto",
+      "createdAt": "2026-08-29T13:39:08.700Z",
+      "id": "eJC3-lBWxCk"
+    },
+    {
+      "id": "wxQzl6WfdhI",
+      "userId": "nvTG03NAdHA",
+      "type": "SAVINGS",
+      "amount": 5000,
+      "categoryId": "CAT-SAVINGS",
+      "savingsGoalId": "3qb-cap5vbI",
+      "date": "2026-08-29",
+      "description": "Saving for Emergency Fund",
+      "createdAt": "2026-08-29T13:48:22.827Z"
+    },
+    {
+      "id": "o13h6BdC72w",
+      "userId": "nvTG03NAdHA",
+      "type": "SAVINGS",
+      "amount": 10000,
+      "categoryId": "CAT-SAVINGS",
+      "savingsGoalId": "gToW3Dl2C9c",
+      "date": "2026-08-29",
+      "description": "Saving for Car",
+      "createdAt": "2026-08-29T13:48:43.244Z"
     }
   ],
   "budgets": [
@@ -430,6 +574,41 @@
       "month": "2026-08",
       "limit": 4997,
       "id": "oVFMa1KzvKo"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "categoryId": "CAT008",
+      "month": "2026-08",
+      "limit": 2000,
+      "id": "DijK6BYnq3k"
+    },
+    {
+      "userId": "nAvKWHPR1D0",
+      "categoryId": "CAT002",
+      "month": "2026-08",
+      "limit": 2000,
+      "id": "JqzLqd3Nif4"
+    },
+    {
+      "userId": "nvTG03NAdHA",
+      "categoryId": "CAT001",
+      "month": "2026-08",
+      "limit": 5000,
+      "id": "7l6EFjoFnio"
+    },
+    {
+      "userId": "nvTG03NAdHA",
+      "categoryId": "CAT002",
+      "month": "2026-08",
+      "limit": 2000,
+      "id": "mPAdodjwuq4"
+    },
+    {
+      "userId": "nvTG03NAdHA",
+      "categoryId": "CAT003",
+      "month": "2026-08",
+      "limit": 6000,
+      "id": "7b4ek6fAra4"
     }
   ],
   "savingsGoals": [
@@ -472,6 +651,33 @@
       "targetDate": "2027-12-31",
       "status": "ACTIVE",
       "createdAt": "2026-02-10T10:00:00Z"
+    },
+    {
+      "id": "YR37LB3PcNQ",
+      "userId": "nAvKWHPR1D0",
+      "name": "Emergency Fund",
+      "targetAmount": 50000,
+      "targetDate": "2029-12-29",
+      "description": "",
+      "createdAt": "2026-08-29T13:05:50.780Z"
+    },
+    {
+      "id": "3qb-cap5vbI",
+      "userId": "nvTG03NAdHA",
+      "name": "Emergency Fund",
+      "targetAmount": 300000,
+      "targetDate": "2027-12-29",
+      "description": "Build Emergency Fund",
+      "createdAt": "2026-08-29T13:47:28.293Z"
+    },
+    {
+      "id": "gToW3Dl2C9c",
+      "userId": "nvTG03NAdHA",
+      "name": "Car",
+      "targetAmount": 700000,
+      "targetDate": "2029-12-14",
+      "description": "Buy Car",
+      "createdAt": "2026-08-29T13:47:55.014Z"
     }
   ],
   "savingsContributions": [
@@ -485,6 +691,72 @@
       "date": "2026-08-22",
       "note": "Saving for Emergency Fund",
       "createdAt": "2026-08-23T12:10:03.884Z"
+    },
+    {
+      "id": "4PPOjbanvJ4",
+      "userId": "nAvKWHPR1D0",
+      "goalId": "YR37LB3PcNQ",
+      "savingsGoalId": "YR37LB3PcNQ",
+      "transactionId": "9rCKRGJkxjQ",
+      "amount": 5000,
+      "date": "2026-08-29",
+      "note": "Saving for Emergency Fund",
+      "createdAt": "2026-08-29T13:06:06.543Z"
+    },
+    {
+      "id": "3bCVSTZ2u7c",
+      "userId": "nvTG03NAdHA",
+      "goalId": "LSbojgMlDio",
+      "savingsGoalId": null,
+      "transactionId": null,
+      "amount": 5000,
+      "date": "2026-08-29",
+      "note": "Saving for Emergency Fund",
+      "createdAt": "2026-08-29T13:41:45.096Z"
+    },
+    {
+      "id": "WY6UR89iN7E",
+      "userId": "nvTG03NAdHA",
+      "goalId": "VrNlmASsbb8",
+      "savingsGoalId": null,
+      "transactionId": null,
+      "amount": 10000,
+      "date": "2026-08-29",
+      "note": "Saving for Car",
+      "createdAt": "2026-08-29T13:41:58.787Z"
+    },
+    {
+      "id": "lCGjwqkGwRU",
+      "userId": "nvTG03NAdHA",
+      "goalId": "LSbojgMlDio",
+      "savingsGoalId": null,
+      "transactionId": null,
+      "amount": 3000,
+      "date": "2026-08-29",
+      "note": "Saving for Emergency Fund",
+      "createdAt": "2026-08-29T13:42:08.636Z"
+    },
+    {
+      "id": "iwjCdeFZ414",
+      "userId": "nvTG03NAdHA",
+      "goalId": "3qb-cap5vbI",
+      "savingsGoalId": "3qb-cap5vbI",
+      "transactionId": "wxQzl6WfdhI",
+      "amount": 5000,
+      "date": "2026-08-29",
+      "note": "Saving for Emergency Fund",
+      "createdAt": "2026-08-29T13:48:22.903Z"
+    },
+    {
+      "id": "wuHAXBasn-8",
+      "userId": "nvTG03NAdHA",
+      "goalId": "gToW3Dl2C9c",
+      "savingsGoalId": "gToW3Dl2C9c",
+      "transactionId": "o13h6BdC72w",
+      "amount": 10000,
+      "date": "2026-08-29",
+      "note": "Saving for Car",
+      "createdAt": "2026-08-29T13:48:43.316Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
