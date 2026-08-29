@@ -1,1089 +1,1159 @@
-WealthTrack 💰
-> **Track Today. Save Tomorrow. Build Wealth.**
-WealthTrack is a responsive personal finance and budget management application designed to help users track income and expenses, control budgets, build saving habits, and understand their financial behaviour.
-This project is intentionally being built as a mini project with production-minded architecture. The current version uses a JSON REST API for simplicity, while the architecture is designed so that a future migration to Node.js + Express + MongoDB + JWT can happen with minimal frontend changes.
----
-1. Project Vision
-WealthTrack is more than an expense tracker.
-The product journey is:
-Earn → Track → Control → Save → Invest → Build Wealth
-The application should motivate users to start financial discipline early by making savings, goals, progress, and positive financial behaviour visible.
-Core goals
-Track income and expenses
-Categorise transactions
-Create monthly category budgets
-Monitor budget utilisation
-Detect overspending
-Build savings goals
-Track saving habits and streaks
-Analyse spending patterns
-Generate personalised spending insights
-Provide role-based access
-Keep the architecture ready for a future backend and MongoDB migration
----
-2. Current Technology Stack
-Area	Technology
-Frontend	Vite + React
-Language	JavaScript / JSX
-Routing	React Router DOM
-State Management	Redux Toolkit
-HTTP Client	Axios only
-Current API	JSON REST API / JSON Server
-Current Data Store	`db.json`
-Charts	Recharts
-UI	Bootstrap + custom CSS
-Authentication	Mock/API-based authentication for current mini project
-Authorization	Role-based access
-Future Backend	Node.js + Express
-Future Database	MongoDB
-Future Authentication	JWT
-Version Control	Git + GitHub
-Deployment	Vercel / Netlify initially
-Important rule
-> **Do not use `fetch()` anywhere in this project. All HTTP communication must go through Axios.**
----
-3. Product Modules
-Public
-Login
-Signup
-User
-Dashboard
-Transactions
-Budgets
-Savings Goals
-AI Insights
-Analytics
-Profile & Settings
-Admin
-Admin Dashboard
-User Management
-Category Management
-Budget Rule Management
-System Configuration
----
-4. Application Flow
-```mermaid
-flowchart TD
-    A[Open WealthTrack] --> B{Authenticated?}
+# WealthTrack
 
-    B -- No --> C[Login / Signup]
-    C --> D[Validate Credentials]
-    D --> E{Valid User?}
+**Track Today. Save Tomorrow. Build Wealth.**
 
-    E -- No --> C
-    E -- Yes --> F[Create / Restore Session]
+WealthTrack is a responsive personal finance management app built with React, Redux Toolkit, Axios, JSON Server, and Gemini AI. It helps users manage income, expenses, category budgets, savings goals, analytics, rule-based financial insights, and AI-assisted finance summaries. The app also includes protected routes and admin-only screens for user and category management.
 
-    B -- Yes --> G[Load User Context]
-    F --> G
+This version is a frontend project backed by `db.json`. It is designed so the mock API can later be replaced by a real Node.js, Express, MongoDB, and JWT backend with minimal frontend changes.
 
-    G --> H{Role}
+## Features
 
-    H -- USER --> I[User Dashboard]
-    H -- ADMIN --> J[Admin Dashboard]
+- Public home page with login and signup navigation
+- User signup with duplicate email validation
+- User login with active/inactive account check
+- Protected application routes after login
+- Role-based admin route using `RoleGuard`
+- Dashboard with income, expense, savings, recent activity, and finance summary
+- Transactions CRUD for income, expense, and savings records
+- Transaction filtering by search, type, category, and date
+- Budget CRUD by category and month
+- Budget utilization, remaining amount, warning, and overspending indicators
+- Savings goal CRUD with savings contribution tracking
+- Analytics for monthly/yearly finance views
+- Rule-based insights from transactions and budgets
+- WealthTrack AI assistant powered by a local Netlify-style Gemini function
+- Admin dashboard with user, category, and activity management components
+- Central Axios client using environment-based API URL
+- Redux Toolkit store for auth, transactions, budgets, and savings state
 
-    I --> K[Transactions]
-    I --> L[Budgets]
-    I --> M[Savings Goals]
-    I --> N[Insights]
-    I --> O[Analytics]
-    I --> P[Profile]
+## Tech Stack
 
-    K --> Q[Create / Read / Update / Delete]
-    L --> R[Set Category Budgets]
-    M --> S[Track Goal Progress]
-    N --> T[Analyse Financial Behaviour]
-    O --> U[Generate Charts & Metrics]
+| Area | Technology |
+| --- | --- |
+| Build tool | Vite |
+| UI library | React 19 |
+| Language | JavaScript / JSX |
+| Routing | React Router DOM |
+| State management | Redux Toolkit + React Redux |
+| HTTP client | Axios |
+| Mock API | JSON Server |
+| Data source | `db.json` |
+| AI | Google Gemini via `@google/genai` |
+| Local AI route | Vite middleware for `/.netlify/functions/gemini` |
+| Styling | Tailwind CSS + custom CSS |
+| Icons | React Icons |
+| Linting | ESLint |
 
-    Q --> V[Update Redux Store]
-    R --> V
-    S --> V
+Important project rule: all HTTP calls must use Axios through `src/api/axiosClient.js`. Do not use `fetch()`.
 
-    V --> W[Dashboard Recalculation]
-    W --> I
-```
----
-5. High-Level Architecture
-The frontend must not depend directly on JSON Server implementation details.
-Current architecture
-```mermaid
-flowchart LR
-    UI[React UI] --> ROUTER[React Router]
-    UI --> REDUX[Redux Toolkit]
+## Project Structure
 
-    REDUX --> SERVICE[Feature Services]
-    SERVICE --> REPO[Repository Layer]
-    REPO --> AXIOS[Axios Client]
-    AXIOS --> API[JSON REST API]
-    API --> JSONDB[(db.json / JSON Server)]
-
-    CONFIG[Central Configuration] --> UI
-    CONFIG --> SERVICE
-    CONFIG --> REPO
-```
-Future architecture
-```mermaid
-flowchart LR
-    UI[React UI] --> REDUX[Redux Toolkit]
-    REDUX --> SERVICE[Feature Services]
-    SERVICE --> REPO[Repository Layer]
-    REPO --> AXIOS[Axios Client]
-
-    AXIOS --> EXPRESS[Node.js + Express API]
-    EXPRESS --> AUTH[JWT Authentication]
-    EXPRESS --> RBAC[Role Authorization]
-    EXPRESS --> MONGO[(MongoDB)]
-
-    CONFIG[Central Configuration] --> UI
-    CONFIG --> SERVICE
-```
-Migration principle
-The following layers should remain stable:
 ```text
-React Components
-      ↓
-Redux
-      ↓
-Services
-      ↓
-Repositories
-      ↓
-Axios
+wealthtrack/
+|-- public/
+|   |-- favicon.svg
+|   `-- icons.svg
+|-- src/
+|   |-- api/
+|   |   `-- axiosClient.js
+|   |-- app/
+|   |   |-- App.jsx
+|   |   `-- routes.jsx
+|   |-- assets/
+|   |   `-- hero.png
+|   |-- components/
+|   |   |-- admin/
+|   |   |-- ai/
+|   |   |-- common/
+|   |   |-- layout/
+|   |   `-- transactions/
+|   |-- config/
+|   |   `-- appConfig.js
+|   |-- features/
+|   |   |-- ai/
+|   |   |-- auth/
+|   |   |-- budgets/
+|   |   |-- savings/
+|   |   `-- transactions/
+|   |-- netlify/
+|   |   `-- functions/
+|   |       `-- gemini.mjs
+|   |-- pages/
+|   |-- store/
+|   |   `-- store.js
+|   |-- index.css
+|   `-- main.jsx
+|-- db.json
+|-- package.json
+|-- vite.config.js
+`-- README.md
 ```
-Only the backend/data source should change:
-```text
-Today:
-Axios → JSON Server → db.json
 
-Future:
-Axios → Express → MongoDB
-```
----
-6. Why Repository + Service Layers?
-Avoid
+## Setup From Git Clone
+
+Use these steps after cloning or downloading the project from GitHub.
+
+### 1. Install Prerequisites
+
+Install Node.js before running the app. Recommended:
+
 ```text
-Dashboard.jsx
-    ↓
-axios.get("http://localhost:3000/transactions")
+Node.js 20 or later
+npm 10 or later
 ```
-This tightly couples UI code to the current API.
-Prefer
+
+Check your installed versions:
+
+```bash
+node -v
+npm -v
+```
+
+### 2. Open The Project Folder
+
+If the repository contains the `wealthtrack` folder, move into it:
+
+```bash
+cd wealthtrack
+```
+
+If you cloned directly into the app folder, run all commands from that folder, where `package.json` is located.
+
+### 3. Install Dependencies
+
+Install all frontend, JSON Server, and Gemini SDK dependencies:
+
+```bash
+npm install
+```
+
+### 4. Create Local Environment File
+
+Create a file named:
+
 ```text
-Dashboard
-   ↓
-Redux
-   ↓
-Transaction Service
-   ↓
-Transaction Repository
-   ↓
-Axios
+.env.development
 ```
-This allows us to replace:
-```text
-JsonTransactionRepository
-```
-with:
-```text
-MongoTransactionRepository
-```
-or change the backend API without rewriting the UI.
----
-7. Axios Architecture
-All HTTP requests must use the central Axios client.
-```text
-src/
-└── api/
-    └── axiosClient.js
-```
-Responsibilities:
-Base URL configuration
-Timeout
-Common headers
-Future JWT request interceptor
-Future 401 response handling
-Central API error handling
-Environment configuration
-`.env.development`
+
+Place it in the `wealthtrack` folder beside `package.json`.
+
+Add these values:
+
 ```env
 VITE_API_BASE_URL=http://localhost:3000
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.6-flash
 ```
-Future production:
-```env
-VITE_API_BASE_URL=https://api.wealthtrack.example
-```
-No API URLs should be hardcoded inside React components.
----
-8. Authentication Strategy
-Current mini project
-Authentication is simulated using the JSON API.
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant R as React
-    participant A as Auth Redux
-    participant S as Auth Service
-    participant X as Axios
-    participant J as JSON API
 
-    U->>R: Enter email/password
-    R->>A: dispatch(login)
-    A->>S: loginUser(credentials)
-    S->>X: POST /users / authentication request
-    X->>J: Request
-    J-->>X: User data / error
-    X-->>S: Response
-    S-->>A: Authentication result
-    A-->>R: Update auth state
-    R-->>U: Redirect to Dashboard
-```
-Future JWT flow
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant R as React
-    participant A as Auth Redux
-    participant X as Axios
-    participant E as Express
-    participant M as MongoDB
+Replace `your_gemini_api_key` with your own Gemini API key. Keep this file private. It is intentionally ignored by Git and should not be pushed.
 
-    U->>R: Login
-    R->>A: dispatch(login)
-    A->>X: POST /api/auth/login
-    X->>E: Credentials
-    E->>M: Find user
-    M-->>E: User
-    E-->>X: JWT + user
-    X-->>A: Store auth state
-    A-->>R: Authenticated
+`.env.example` is only a template for other developers. Do not put a real API key in `.env.example`.
 
-    R->>X: Protected API request
-    X->>E: Bearer JWT
-    E->>E: Verify JWT
-    E->>M: Query user data
-    M-->>E: Data
-    E-->>X: Response
-    X-->>R: Update UI
+### 5. Start The Mock API
+
+Open the first terminal and run:
+
+```bash
+npm run api
 ```
-Future JWT compatibility
-The frontend should already have:
-`authSlice`
-`authService`
-`sessionManager`
-`ProtectedRoute`
-`RoleGuard`
-Central Axios client
-The actual JWT implementation can be added when the backend is introduced.
----
-9. Role-Based Access Control
-Initial roles
+
+This starts JSON Server on:
+
 ```text
-USER
-ADMIN
+http://localhost:3000
 ```
-Future roles
+
+Keep this terminal running.
+
+### 6. Start The React App
+
+Open a second terminal in the same `wealthtrack` folder and run:
+
+```bash
+npm run dev
+```
+
+This starts Vite on:
+
 ```text
-SUPER_ADMIN
-ADMIN
-ADVISOR
-USER
+http://localhost:5173
 ```
-User access
+
+Open that URL in the browser.
+
+### 7. Test Login
+
+Use the demo user:
+
 ```text
-Dashboard
-Transactions
-Budgets
-Savings Goals
-Insights
-Analytics
-Profile
+Email: vignesh@example.com
+Password: Password@123
 ```
-Admin access
+
+Or use the demo admin:
+
 ```text
-Admin Dashboard
-Users
-Categories
-Budget Rules
-System Settings
+Email: admin@wealthtrack.com
+Password: Admin@123
 ```
-Authorization flow
+
+### 8. Test AI
+
+Open:
+
+```text
+http://localhost:5173/insights
+```
+
+Ask a question in the WealthTrack AI box.
+
+For local development, you do not need to run `netlify dev`. Vite serves the Gemini function through a development middleware at:
+
+```text
+http://localhost:5173/.netlify/functions/gemini
+```
+
+Keep `npm run api` and `npm run dev` running in separate terminals.
+
+### 9. Common Setup Issues
+
+| Problem | What To Check |
+| --- | --- |
+| Login fails | Confirm `npm run api` is running on port `3000` |
+| API calls return 404 | Confirm `VITE_API_BASE_URL=http://localhost:3000` |
+| AI says service is not configured | Confirm `GEMINI_API_KEY` exists in `.env.development` |
+| AI model not found | Confirm `GEMINI_MODEL=gemini-3.6-flash` |
+| Env changes do not apply | Stop and restart `npm run dev` |
+| Port already in use | Stop the old process or change the port configuration |
+
+## Available Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Starts the Vite development server |
+| `npm run api` | Starts JSON Server on port `3000` using `db.json` |
+| `npm run build` | Creates a production build |
+| `npm run preview` | Previews the production build locally |
+| `npm run lint` | Runs ESLint |
+
+## Demo Accounts
+
+The seed data in `db.json` includes these accounts:
+
+| Role | Email | Password | Status |
+| --- | --- | --- | --- |
+| User | `vignesh@example.com` | `Password@123` | ACTIVE |
+| Admin | `admin@wealthtrack.com` | `Admin@123` | ACTIVE |
+
+There is also an inactive sample user in `db.json` to test inactive-account handling.
+
+## Screenshots
+
+Add screenshots in a `screenshots/` folder and update the paths below after capturing the app.
+
+| Screen | Preview |
+| --- | --- |
+| Home | `screenshots/home.png` |
+| Login | `screenshots/login.png` |
+| Dashboard | `screenshots/dashboard.png` |
+| Transactions | `screenshots/transactions.png` |
+| Budgets | `screenshots/budgets.png` |
+| Savings | `screenshots/savings.png` |
+| Analytics | `screenshots/analytics.png` |
+| Insights | `screenshots/insights.png` |
+| Admin Dashboard | `screenshots/admin-dashboard.png` |
+
+Example Markdown after adding images:
+
+```md
+![Dashboard](screenshots/dashboard.png)
+```
+
+## Demo User Journey
+
+Use this flow when presenting or testing the project:
+
+1. Start the API with `npm run api`.
+2. Start the frontend with `npm run dev`.
+3. Open the app and log in as `vignesh@example.com`.
+4. Review the dashboard financial summary.
+5. Add an income transaction.
+6. Add an expense transaction.
+7. Create or update a category budget.
+8. Add a savings goal or contribution.
+9. Open Analytics to review monthly/yearly charts and category breakdowns.
+10. Open Insights to view rule-based financial suggestions and ask WealthTrack AI for a Gemini-generated analysis.
+11. Log out and log in as `admin@wealthtrack.com`.
+12. Open `/admin` and review admin-only management screens.
+
+## How The App Works
+
 ```mermaid
 flowchart TD
-    A[Protected Route] --> B{Authenticated?}
+    A[Open WealthTrack] --> B{Route type}
+    B -->|Public| C[Home / Login / Signup]
+    B -->|Protected| D[ProtectedRoute]
 
-    B -- No --> C[Redirect to Login]
-    B -- Yes --> D[Read User Role]
+    D --> E{Authenticated?}
+    E -->|No| F[Redirect to Login]
+    E -->|Yes| G[AppLayout]
 
-    D --> E{Role Allowed?}
+    G --> H{Requested page}
+    H --> I[Dashboard]
+    H --> J[Transactions]
+    H --> K[Budgets]
+    H --> L[Savings]
+    H --> M[Insights]
+    H --> N[Analytics]
+    H --> O[Profile]
+    H --> P[Admin Route]
 
-    E -- No --> F[Access Denied]
-    E -- Yes --> G[Render Page]
+    P --> Q[RoleGuard]
+    Q --> R{Role is ADMIN?}
+    R -->|No| S[Access Denied / Redirect]
+    R -->|Yes| T[Admin Dashboard]
 ```
-> Current frontend role checks are for application flow and demonstration. Real security must be enforced by the future backend using JWT and authorization middleware.
----
-10. Data Model
-The current JSON structure should be designed with future MongoDB migration in mind.
-User
+
+## Request And State Flow
+
+```mermaid
+flowchart LR
+    UI[React Pages and Components] --> DISPATCH[Redux Actions / Thunks]
+    DISPATCH --> SLICE[Redux Slices]
+    DISPATCH --> SERVICE[Feature Services]
+    SERVICE --> AXIOS[Central Axios Client]
+    AXIOS --> API[JSON Server REST API]
+    API --> DB[(db.json)]
+    DB --> API
+    API --> AXIOS
+    AXIOS --> SERVICE
+    SERVICE --> SLICE
+    SLICE --> STORE[Redux Store]
+    STORE --> UI
+```
+
+The UI does not call the API directly. Pages dispatch Redux actions or call feature services. Services use the shared Axios client, and Redux updates the UI with loading, success, and error state.
+
+## Folder Responsibilities
+
+| Folder | Responsibility |
+| --- | --- |
+| `src/api` | Shared Axios configuration and API base URL handling |
+| `src/app` | App root and route definitions |
+| `src/components` | Reusable UI pieces grouped by domain |
+| `src/components/common` | Route guards and shared app-level helpers |
+| `src/components/layout` | Header, sidebar, and authenticated layout shell |
+| `src/config` | App constants such as name, tagline, currency, and version |
+| `src/features` | Feature state slices and API service functions |
+| `src/pages` | Route-level screens |
+| `src/store` | Redux store configuration |
+| `public` | Static assets served by Vite |
+
+## Authentication Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Login as Login.jsx
+    participant Auth as authSlice
+    participant Service as authService
+    participant Axios as axiosClient
+    participant API as JSON Server
+    participant DB as db.json
+
+    User->>Login: Enters email and password
+    Login->>Auth: loginStart()
+    Login->>Service: loginUser(email, password)
+    Service->>Axios: GET /users?email=...&password=...
+    Axios->>API: Request matching user
+    API->>DB: Search users
+    DB-->>API: Matching user list
+    API-->>Axios: Response
+    Axios-->>Service: User data
+    Service-->>Login: Active user or error
+    Login->>Auth: loginSuccess(user) or loginFailure(error)
+    Auth-->>Login: Update auth state
+    Login-->>User: Redirect to dashboard or show message
+```
+
+Current authentication is mock authentication through JSON Server. Passwords are stored as plain text only for local mini-project use. A production backend must use password hashing, server-side authorization, and token-based sessions.
+
+## Transaction Flow
+
+```mermaid
+flowchart TD
+    A[User opens Transactions] --> B[Read logged-in user id]
+    B --> C[dispatch fetchTransactions userId]
+    C --> D[GET /transactions?userId=userId]
+    D --> E[Store transactions in Redux]
+    E --> F[Render table/list and summary]
+
+    F --> G{User action}
+    G -->|Add| H[POST /transactions]
+    G -->|Edit| I[PUT /transactions/:id]
+    G -->|Delete| J[DELETE /transactions/:id]
+    G -->|Filter| K[Apply local filters]
+
+    H --> L[Update Redux items]
+    I --> L
+    J --> L
+    K --> F
+    L --> F
+```
+
+Transactions are associated with a `userId`, so each user sees their own financial records.
+
+## Budget Flow
+
+```mermaid
+flowchart TD
+    A[User opens Budgets] --> B[Fetch user budgets]
+    B --> C[GET /budgets?userId=userId]
+    C --> D[Load categories]
+    D --> E[Compare budget limits with expenses]
+    E --> F[Calculate utilization]
+    F --> G{Usage percentage}
+    G -->|Below 80| H[Healthy]
+    G -->|80 to 99| I[Warning]
+    G -->|100 or more| J[Overspent]
+
+    K[Create / Update / Delete Budget] --> L[POST / PUT / DELETE budgets]
+    L --> M[Redux budget state updates]
+    M --> E
+```
+
+Budget records use `categoryId`, `month`, `limit`, and `userId`. Analytics and insights compare those limits with expense transactions for the selected period.
+
+## Savings Flow
+
+```mermaid
+flowchart TD
+    A[User opens Savings] --> B[Fetch savings goals]
+    A --> C[Fetch savings contributions]
+    B --> D[GET /savingsGoals?userId=userId]
+    C --> E[GET /savingsContributions?userId=userId]
+
+    D --> F[Render goals]
+    E --> F
+
+    F --> G{User action}
+    G -->|Create goal| H[POST /savingsGoals]
+    G -->|Edit goal| I[PATCH /savingsGoals/:id]
+    G -->|Delete goal| J[DELETE /savingsGoals/:id]
+    G -->|Add contribution| K[POST /savingsContributions]
+
+    H --> L[Update savings Redux state]
+    I --> L
+    J --> L
+    K --> L
+    L --> M[Recalculate goal progress]
+    M --> F
+```
+
+Savings goals track `targetAmount`, `currentAmount`, `targetDate`, and `status`. Contributions are stored separately in `savingsContributions`.
+
+## Analytics And Insights Flow
+
+```mermaid
+flowchart LR
+    T[Transactions] --> A[Analytics calculations]
+    B[Budgets] --> A
+    C[Categories] --> A
+    A --> M[Metrics]
+    A --> C1[Category breakdown]
+    A --> T1[Monthly / yearly trends]
+    A --> BU[Budget utilization]
+    M --> I[Rule-based insights]
+    C1 --> I
+    T1 --> I
+    BU --> I
+    A --> AI[AI financial data payload]
+    AI --> G[Gemini Netlify function]
+    G --> AIA[WealthTrack AI response]
+    I --> UI[Insights page]
+    AIA --> UI
+    A --> UI2[Analytics page]
+```
+
+The insights page combines rule-based insights with the WealthTrack AI assistant. Rule-based cards are derived from spending ratio, savings rate, top categories, period comparison, and budget utilization. The AI assistant sends the selected period's summarized financial data to `src/netlify/functions/gemini.mjs` and returns a concise Gemini-generated analysis.
+
+### AI Integration
+
+WealthTrack AI is available on the Insights page. It does not send raw user credentials or the full database to Gemini. Instead, the Insights page builds a summarized financial payload for the selected month or year and sends only that summary plus the user's question.
+
+#### AI Architecture
+
+```mermaid
+flowchart TD
+    U[User asks a question] --> C[AIFinancialAssistant.jsx]
+    C --> S[generateFinancialInsight in aiService.js]
+    S --> E{Environment}
+    E -->|Development| V[Vite origin localhost:5173]
+    E -->|Production| N[Netlify function path]
+    V --> M[Vite middleware in vite.config.js]
+    M --> F[gemini.mjs]
+    N --> F
+    F --> P[Validate method, API key, and payload]
+    P --> G[Google Gemini API]
+    G --> R[AI text response]
+    R --> C
+    C --> UI[Scrollable AI answer panel]
+```
+
+#### Request Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant UI as AIFinancialAssistant.jsx
+    participant Service as aiService.js
+    participant Vite as Vite middleware
+    participant Fn as gemini.mjs
+    participant Gemini as Gemini API
+
+    User->>UI: Enters question and clicks Ask AI
+    UI->>Service: generateFinancialInsight financialData, question
+    Service->>Vite: POST /.netlify/functions/gemini
+    Vite->>Fn: Execute local Netlify-style function
+    Fn->>Fn: Validate POST body and env variables
+    Fn->>Gemini: generateContent with prompt
+    Gemini-->>Fn: Text response
+    Fn-->>Service: JSON response
+    Service-->>UI: success, model, output
+    UI-->>User: Displays AI analysis
+```
+
+#### Main Files
+
+| File | Responsibility |
+| --- | --- |
+| `src/components/ai/AIFinancialAssistant.jsx` | Renders the AI question box, quick prompts, loading state, errors, and response panel |
+| `src/features/ai/aiService.js` | Sends the AI request through Axios |
+| `src/netlify/functions/gemini.mjs` | Builds the prompt and calls Gemini |
+| `vite.config.js` | Runs a local middleware for `/.netlify/functions/gemini` during `npm run dev` |
+| `.env.development` | Stores local API and Gemini configuration |
+
+#### Local Endpoint Behavior
+
+The app uses this endpoint for AI:
+
+```text
+/.netlify/functions/gemini
+```
+
+During development, `VITE_API_BASE_URL` points Axios to JSON Server on port `3000` for normal app data. The AI endpoint is different, so `aiService.js` sends AI requests to the Vite origin:
+
+```text
+http://localhost:5173/.netlify/functions/gemini
+```
+
+That prevents the AI request from going to:
+
+```text
+http://localhost:3000/.netlify/functions/gemini
+```
+
+because JSON Server does not know that route.
+
+#### Environment Variables
+
+Create `wealthtrack/.env.development`:
+
+```env
+VITE_API_BASE_URL=http://localhost:3000
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.6-flash
+```
+
+| Variable | Used By | Purpose |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | Browser/Vite app | Base URL for JSON Server API requests |
+| `GEMINI_API_KEY` | Local function/server runtime | Authenticates the Gemini API request |
+| `GEMINI_MODEL` | Local function/server runtime | Selects the Gemini model |
+
+Do not expose a real Gemini key in screenshots, commits, or public repositories.
+
+#### Request Payload
+
+`AIFinancialAssistant.jsx` calls `generateFinancialInsight` with this shape:
+
+```js
+generateFinancialInsight({
+  financialData,
+  question: question.trim(),
+});
+```
+
+The POST body sent to the function looks like this:
+
+```json
+{
+  "financialData": {
+    "userId": "USR001",
+    "period": {
+      "type": "monthly",
+      "label": "August 2026"
+    },
+    "income": {
+      "amount": 91000,
+      "transactionCount": 2
+    },
+    "expenses": {
+      "amount": 28220,
+      "transactionCount": 8,
+      "ratio": 31
+    },
+    "savings": {
+      "amount": 2000,
+      "transactionCount": 1,
+      "rate": 2.2
+    },
+    "cashFlow": {
+      "net": 62780,
+      "afterSavings": 60780
+    },
+    "budget": {
+      "total": 25000,
+      "spent": 28220,
+      "remaining": -3220,
+      "utilization": 112.9
+    },
+    "topExpenseCategory": {
+      "name": "Housing",
+      "amount": 12500,
+      "percentage": 44.3
+    },
+    "budgetWarnings": {
+      "overBudget": [
+        {
+          "category": "Transport",
+          "budget": 3000,
+          "spent": 3750,
+          "utilization": 125
+        }
+      ],
+      "nearBudget": []
+    }
+  },
+  "question": "How can I improve my savings?"
+}
+```
+
+The exact numbers change based on the selected month/year and the data in `db.json`.
+
+#### Prompt Rules
+
+The Netlify-style function builds a prompt that tells Gemini to:
+
+- Use only the supplied financial data
+- Avoid inventing transactions, amounts, categories, budgets, or goals
+- Keep values consistent with WealthTrack calculations
+- Explain the analysis in simple language
+- Avoid financial-product, stock, or investment recommendations
+- Format INR amounts using Indian Rupee style
+- Return these sections:
+  - Financial Summary
+  - What Is Going Well
+  - What Needs Attention
+  - Savings / Budget Observation
+  - Recommended Next Action
+
+#### Success Response
+
+When Gemini returns text successfully, the function responds with:
+
+```json
+{
+  "success": true,
+  "model": "gemini-3.6-flash",
+  "output": "1. Financial Summary\n..."
+}
+```
+
+The UI displays `output` in a scrollable answer panel. Long AI responses are allowed up to the function's `maxOutputTokens` setting and the frontend request uses a `60000ms` timeout.
+
+#### Error Handling
+
+The function returns JSON error messages for common failures:
+
+| Status | Cause |
+| --- | --- |
+| `400` | Invalid JSON body or missing `financialData` |
+| `405` | Request method is not `POST` |
+| `500` | Missing Gemini key or Gemini API failure |
+| `502` | Gemini returned an empty response |
+
+In development, Gemini API errors include the real error message to make debugging easier. In production, the error message stays generic.
+
+#### Running AI Locally
+
+Use two terminals:
+
+```bash
+npm run api
+```
+
+```bash
+npm run dev
+```
+
+Then open:
+
+```text
+http://localhost:5173/insights
+```
+
+`netlify dev` is not required for local AI testing because Vite executes the local function through middleware.
+
+## Data Model
+
+### User
+
 ```json
 {
   "id": "USR001",
-  "firstName": "Alex",
-  "lastName": "Johnson",
-  "email": "alex@example.com",
-  "password": "demo-password",
+  "firstName": "Vigneshkumar",
+  "lastName": "Gnanasekaran",
+  "email": "vignesh@example.com",
+  "password": "Password@123",
   "role": "USER",
   "status": "ACTIVE",
-  "createdAt": "2026-08-16T10:00:00Z"
+  "currency": "INR",
+  "createdAt": "2026-01-15T10:00:00Z"
 }
 ```
-> Passwords are plain text only because this is a local mock API. This must **never** be used in a production application.
-Transaction
+
+### Category
+
+```json
+{
+  "id": "CAT001",
+  "name": "Food",
+  "type": "EXPENSE",
+  "icon": "Utensils",
+  "isActive": true
+}
+```
+
+### Transaction
+
 ```json
 {
   "id": "TXN001",
   "userId": "USR001",
-  "type": "EXPENSE",
-  "amount": 850,
-  "categoryId": "CAT001",
-  "date": "2026-08-16",
-  "note": "Grocery Shopping",
-  "createdAt": "2026-08-16T10:00:00Z"
+  "type": "INCOME",
+  "amount": 85000,
+  "categoryId": "CAT011",
+  "date": "2026-08-01",
+  "note": "Monthly Salary",
+  "createdAt": "2026-08-01T09:00:00Z"
 }
 ```
-Budget
+
+### Budget
+
 ```json
 {
   "id": "BDG001",
   "userId": "USR001",
   "categoryId": "CAT001",
   "month": "2026-08",
-  "limit": 8000
+  "limit": 5000
 }
 ```
-Savings Goal
+
+### Savings Goal
+
 ```json
 {
   "id": "GOAL001",
   "userId": "USR001",
   "name": "Emergency Fund",
-  "targetAmount": 100000,
-  "currentAmount": 45000,
+  "targetAmount": 200000,
+  "currentAmount": 75000,
   "targetDate": "2027-12-31",
-  "status": "ACTIVE"
+  "status": "ACTIVE",
+  "createdAt": "2026-01-10T10:00:00Z"
 }
 ```
-Category
+
+### Savings Contribution
+
 ```json
 {
-  "id": "CAT001",
-  "name": "Food",
-  "type": "EXPENSE",
-  "icon": "utensils",
-  "isActive": true
+  "id": "xj2iXSutkK0",
+  "userId": "USR001",
+  "goalId": "GOAL001",
+  "savingsGoalId": "GOAL001",
+  "transactionId": "pEsm7EbvcJ0",
+  "amount": 2000,
+  "date": "2026-08-22",
+  "note": "Saving for Emergency Fund",
+  "createdAt": "2026-08-23T12:10:03.884Z"
 }
 ```
----
-11. User-Specific Data
-All financial records must be associated with a user.
-```text
-User
- ├── Transactions
- ├── Budgets
- └── Savings Goals
+
+## Main Routes
+
+| Route | Access | Description |
+| --- | --- | --- |
+| `/` | Public | Home page |
+| `/login` | Public | Login page |
+| `/signup` | Public | Signup page |
+| `/dashboard` | Authenticated | Finance overview |
+| `/transactions` | Authenticated | Transaction CRUD and filtering |
+| `/budgets` | Authenticated | Budget CRUD and progress |
+| `/savings` | Authenticated | Savings goals and contributions |
+| `/insights` | Authenticated | Rule-based financial insights |
+| `/analytics` | Authenticated | Monthly/yearly analytics |
+| `/profile` | Authenticated | User profile |
+| `/admin` | Admin only | Admin dashboard |
+| `*` | Any | Not found page |
+
+## Redux State
+
+The store is configured in `src/store/store.js`.
+
+| Slice | File | Main state |
+| --- | --- | --- |
+| `auth` | `src/features/auth/authSlice.js` | `user`, `isAuthenticated`, `loading`, `error` |
+| `transactions` | `src/features/transactions/transactionSlice.js` | `items`, `loading`, `operationLoading`, `error` |
+| `budgets` | `src/features/budgets/budgetSlice.js` | `budgets`, `loading`, `operationLoading`, `error` |
+| `savings` | `src/features/savings/savingsSlice.js` | `savingsGoals`, `savingsContributions`, `loading`, `operationLoading`, `error` |
+
+## API Endpoints Used
+
+| Resource | Endpoints |
+| --- | --- |
+| Users | `GET /users`, `GET /users?email=...&password=...`, `POST /users`, `PATCH /users/:id`, `DELETE /users/:id` |
+| Categories | `GET /categories` |
+| Transactions | `GET /transactions?userId=...`, `POST /transactions`, `PUT /transactions/:id`, `DELETE /transactions/:id` |
+| Budgets | `GET /budgets?userId=...`, `POST /budgets`, `PUT /budgets/:id`, `DELETE /budgets/:id` |
+| Savings goals | `GET /savingsGoals?userId=...`, `POST /savingsGoals`, `PATCH /savingsGoals/:id`, `DELETE /savingsGoals/:id` |
+| Savings contributions | `GET /savingsContributions?userId=...`, `POST /savingsContributions`, `DELETE /savingsContributions/:id` |
+
+## Project Requirement Mapping
+
+| Requirement | WealthTrack Implementation |
+| --- | --- |
+| Authentication | Login, signup, validation, inactive account handling, `authSlice` |
+| Protected routes | `ProtectedRoute` wraps authenticated pages |
+| Role-based access | `RoleGuard` protects the `/admin` route |
+| CRUD operations | Transactions, budgets, savings goals, and admin data actions |
+| State management | Redux Toolkit slices for auth, transactions, budgets, and savings |
+| API integration | Axios services calling JSON Server endpoints |
+| Dashboard | Financial summary, recent activity, and user-specific finance data |
+| Filtering | Transaction search, category, type, and date filters |
+| Budget planner | Category-wise monthly budgets and utilization status |
+| Savings goals | Goal creation, progress tracking, and contributions |
+| Analytics | Monthly/yearly views, category breakdown, trends, and metrics |
+| Insights | Rule-based spending, savings, and budget insights |
+| Admin module | Admin dashboard, user management, category management, activity view |
+| Responsive UI | Tailwind/custom CSS layout for desktop and smaller screens |
+| Future scalability | Central Axios client and feature-based architecture |
+
+## Build
+
+Create a production build:
+
+```bash
+npm run build
 ```
-Example:
-```text
-USR001
- ├── TXN001
- ├── TXN002
- ├── BDG001
- └── GOAL001
+
+Preview the production build locally:
+
+```bash
+npm run preview
 ```
-The UI should never display another user's financial records.
----
-12. Main Screens
-12.1 Login
-Email
-Password
-Validation
-Error messages
-Login button
-Link to Signup
-12.2 Signup
-First name
-Last name
-Email
-Password
-Confirm password
-Validation
-Duplicate email handling
-12.3 Dashboard
-The dashboard should prioritise financial health rather than only expenses.
-Main metrics:
-Income
-Expenses
-Savings
-Investable amount
-Budget health
-Savings rate
-Savings streak
-Recent transactions
-Savings goals
-AI insights
-12.4 Transactions
-Features:
-Create
-Read
-Update
-Delete
-Search
-Category filter
-Type filter
-Date range
-Sorting
-Pagination if needed
-12.5 Budgets
-Features:
-Add budget
-Edit budget
-Delete budget
-Category-wise limits
-Overall budget
-Progress indicators
-Warning state
-Critical state
-Overspending state
-12.6 Savings Goals
-Features:
-Create goal
-Update goal
-Track progress
-Add contribution
-Target amount
-Target date
-Completion percentage
-Remaining amount
-12.7 Insights
-Features:
-Spending overview
-Spending trends
-Category breakdown
-Saving opportunities
-Budget warnings
-Positive financial behaviour
-12.8 Analytics
-Charts:
-Expense by category
-Income vs expense
-Monthly trend
-Weekly trend
-Daily spending
-Month-over-month comparison
-12.9 Profile
-Features:
-Account information
-Preferences
-Currency
-Theme
-Notification settings
-Future security settings
-12.10 Admin
-Features:
-User management
-User status
-Role management
-Category management
-Budget rule configuration
-System configuration
----
-13. Budget Threshold Configuration
-Budget thresholds must not be hardcoded throughout components.
-Example configuration:
+
+The production output is generated in:
+
+```text
+dist/
+```
+
+Before building for deployment, set `VITE_API_BASE_URL` to the deployed API URL. For local-only demo, keep:
+
+```env
+VITE_API_BASE_URL=http://localhost:3000
+```
+
+For hosted deployment, use a real hosted API URL, for example:
+
+```env
+VITE_API_BASE_URL=https://your-wealthtrack-api.example.com
+```
+
+Important: Netlify and GitHub Pages are static hosting platforms. They can host the React app, but they cannot run `json-server` from `db.json` as a backend. For a live deployed app, host the API separately using a service such as Render, Railway, Cyclic, Glitch, or a custom Express backend.
+
+## Deploy To Netlify
+
+### Option 1: Deploy From Netlify Dashboard
+
+1. Push the project to GitHub.
+2. Open Netlify and choose **Add new site**.
+3. Select **Import an existing project**.
+4. Connect the GitHub repository.
+5. Use these build settings:
+
+```text
+Base directory: wealthtrack
+Build command: npm run build
+Publish directory: wealthtrack/dist
+```
+
+If the repository root is already `wealthtrack`, use:
+
+```text
+Build command: npm run build
+Publish directory: dist
+```
+
+6. Add environment variables in Netlify:
+
+```env
+VITE_API_BASE_URL=https://your-deployed-api-url
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.6-flash
+```
+
+7. Deploy the site.
+
+### Option 2: Deploy With Netlify CLI
+
+Install the Netlify CLI:
+
+```bash
+npm install -g netlify-cli
+```
+
+Login:
+
+```bash
+netlify login
+```
+
+Build the app:
+
+```bash
+npm run build
+```
+
+Deploy a preview:
+
+```bash
+netlify deploy --dir=dist
+```
+
+Deploy to production:
+
+```bash
+netlify deploy --prod --dir=dist
+```
+
+### Netlify SPA Redirect
+
+Because this app uses React Router, direct refreshes on routes such as `/dashboard` need an SPA fallback. Create this file:
+
+```text
+public/_redirects
+```
+
+Add:
+
+```text
+/* /index.html 200
+```
+
+## Deploy To GitHub Pages
+
+GitHub Pages can host the Vite frontend as a static site. The JSON Server API still needs to be hosted separately.
+
+### 1. Set Vite Base Path
+
+If deploying to:
+
+```text
+https://USERNAME.github.io/REPOSITORY_NAME/
+```
+
+update `vite.config.js`:
+
 ```js
-const budgetRules = {
-  warning: 70,
-  critical: 90,
-  overspent: 100
-};
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  base: "/REPOSITORY_NAME/",
+  plugins: [react(), tailwindcss()],
+  server: {
+    watch: {
+      ignored: ["**/db.json"],
+    },
+  },
+});
 ```
-Behaviour:
-Usage	State
-`< 70%`	HEALTHY
-`70–89%`	WARNING
-`90–99%`	CRITICAL
-`>= 100%`	OVERSPENT
-This configuration can later be moved to the backend.
----
-14. Configurable Categories
-Categories should be centrally managed.
-Example:
-```text
-Food
-Housing
-Transport
-Utilities
-Entertainment
-Shopping
-Healthcare
-Education
-Travel
-Investment
-Other
-```
-Avoid logic such as:
+
+For a custom domain or root deployment, keep:
+
 ```js
-if (category === "Food") {
-   ...
+base: "/"
+```
+
+### 2. Install gh-pages
+
+```bash
+npm install --save-dev gh-pages
+```
+
+### 3. Add Deploy Scripts
+
+Add these scripts to `package.json`:
+
+```json
+{
+  "scripts": {
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  }
 }
 ```
-Instead use category configuration and IDs.
-This makes adding/removing categories easier.
----
-15. Savings & Financial Habit System
-WealthTrack should encourage positive financial behaviour.
-Savings Rate
-```text
-Savings Rate =
-(Savings / Income) × 100
-```
-Budget Discipline
-Percentage of categories currently within budget.
-Savings Streak
-Number of consecutive days where spending remains within defined rules.
-Goal Progress
-```text
-Goal Progress =
-(Current Amount / Target Amount) × 100
-```
-Example dashboard message:
-> 🎉 Your saving rate improved by 4.2% this month.
----
-16. AI / Insight Engine
-The first version uses a rule-based insight engine.
-This keeps the project self-contained and avoids exposing an AI API key in the browser.
-Architecture
-```mermaid
-flowchart LR
-    T[Transactions] --> A[Analytics Engine]
-    B[Budgets] --> A
-    G[Savings Goals] --> A
 
-    A --> I[Insight Engine]
+Keep the existing scripts and only add `predeploy` and `deploy`.
 
-    I --> R1[Overspending Rules]
-    I --> R2[Budget Rules]
-    I --> R3[Trend Rules]
-    I --> R4[Savings Rules]
-    I --> R5[Habit Rules]
+### 4. Configure Environment
 
-    R1 --> O[Insight Output]
-    R2 --> O
-    R3 --> O
-    R4 --> O
-    R5 --> O
+Create a production environment file:
 
-    O --> UI[Insights UI]
-```
-Example insights
-Dining spending increased by 23%.
-Food budget is close to its limit.
-A category has exceeded its budget.
-Monthly spending decreased compared with last month.
-Saving rate improved.
-A user has maintained a saving streak.
-A spending category has unusual growth.
-Future
-The engine can later support:
 ```text
-RuleBasedInsightProvider
-AIInsightProvider
+.env.production
 ```
-The UI should not need to change.
----
-17. State Management
-Redux Toolkit will manage application state.
-Auth
-```text
-user
-isAuthenticated
-role
-loading
-error
+
+Add the deployed backend URL:
+
+```env
+VITE_API_BASE_URL=https://your-deployed-api-url
 ```
-Transactions
-```text
-items
-loading
-error
-filters
-selectedTransaction
+
+### 5. Deploy
+
+```bash
+npm run deploy
 ```
-Budgets
-```text
-items
-loading
-error
+
+Then open the repository settings on GitHub:
+
+1. Go to **Settings**.
+2. Open **Pages**.
+3. Select the `gh-pages` branch.
+4. Save and wait for GitHub Pages to publish.
+
+## Deploying The Mock API
+
+For a live demo, the frontend needs an API URL that is reachable on the internet. Since this project currently uses `json-server`, one simple approach is to deploy a small JSON Server service separately.
+
+Typical API deployment steps:
+
+1. Create a separate backend/API repository or deployment folder.
+2. Include `db.json`.
+3. Install `json-server`.
+4. Add a start command similar to:
+
+```bash
+json-server db.json --host 0.0.0.0 --port $PORT
 ```
-Savings Goals
-```text
-items
-loading
-error
-```
-Avoid putting every local UI state into Redux. Form input and modal state can remain local when appropriate.
----
-18. Recommended Folder Structure
-```text
-wealthtrack/
-│
-├── public/
-│
-├── src/
-│   │
-│   ├── app/
-│   │   ├── App.jsx
-│   │   ├── routes.jsx
-│   │   └── providers.jsx
-│   │
-│   ├── api/
-│   │   └── axiosClient.js
-│   │
-│   ├── config/
-│   │   ├── appConfig.js
-│   │   ├── theme.js
-│   │   ├── roles.js
-│   │   ├── categories.js
-│   │   └── budgetRules.js
-│   │
-│   ├── features/
-│   │   ├── auth/
-│   │   ├── transactions/
-│   │   ├── budgets/
-│   │   ├── savings/
-│   │   ├── insights/
-│   │   ├── analytics/
-│   │   └── users/
-│   │
-│   ├── repositories/
-│   │   ├── authRepository.js
-│   │   ├── transactionRepository.js
-│   │   ├── budgetRepository.js
-│   │   ├── savingsRepository.js
-│   │   └── userRepository.js
-│   │
-│   ├── components/
-│   │   ├── common/
-│   │   ├── layout/
-│   │   └── charts/
-│   │
-│   ├── hooks/
-│   │
-│   ├── pages/
-│   │
-│   ├── store/
-│   │   └── store.js
-│   │
-│   ├── utils/
-│   │   ├── calculations.js
-│   │   ├── dateUtils.js
-│   │   ├── currencyUtils.js
-│   │   └── validation.js
-│   │
-│   ├── styles/
-│   │   ├── globals.css
-│   │   └── components.css
-│   │
-│   ├── App.jsx
-│   └── main.jsx
-│
-├── db.json
-├── .env
-├── .env.example
-├── .gitignore
-├── package.json
-└── README.md
-```
----
-19. Development Roadmap
-```mermaid
-flowchart LR
-    A[1. Vite Setup] --> B[2. Theme & Layout]
-    B --> C[3. Axios + JSON API]
-    C --> D[4. Redux Store]
-    D --> E[5. Authentication]
-    E --> F[6. Protected Routes + RBAC]
-    F --> G[7. Transactions CRUD]
-    G --> H[8. Budget Planner]
-    H --> I[9. Savings Goals]
-    I --> J[10. Dashboard]
-    J --> K[11. Analytics]
-    K --> L[12. Insight Engine]
-    L --> M[13. Profile]
-    M --> N[14. Responsive UI]
-    N --> O[15. Testing & Cleanup]
-    O --> P[16. GitHub]
-    P --> Q[17. Deployment]
-```
-Milestone 1 — Foundation
-Vite project
-Dependencies
-Theme
-Layout
-Sidebar
-Routing
-Milestone 2 — Data Layer
-JSON Server
-`db.json`
-Axios client
-Repository layer
-Services
-Milestone 3 — Authentication
-Signup
-Login
-Logout
-Session handling
-Protected routes
-Role guard
-Milestone 4 — Core Finance
-Transactions CRUD
-Budget CRUD
-Savings Goals CRUD
-Milestone 5 — Dashboard
-Summary cards
-Budget health
-Savings progress
-Recent transactions
-Milestone 6 — Analytics
-Recharts
-Category breakdown
-Monthly trends
-Income vs expense
-Financial metrics
-Milestone 7 — Insights
-Rule engine
-Spending patterns
-Budget warnings
-Savings recommendations
-Milestone 8 — Quality
-Responsive design
-Loading states
-Error states
-Empty states
-Form validation
-Accessibility
-Code cleanup
-Milestone 9 — Delivery
-GitHub
-README
-Deployment
-Demo preparation
----
-20. Future Migration Plan
-Current
+
+5. Deploy that service to Render, Railway, or another Node-capable host.
+6. Copy the deployed API URL.
+7. Set `VITE_API_BASE_URL` in Netlify or GitHub Pages build settings.
+
+For production, replace this mock API with Express, MongoDB, password hashing, JWT authentication, validation, and backend RBAC.
+
+## Current Limitations
+
+- Authentication is simulated with JSON Server queries.
+- Passwords are stored in plain text in `db.json` for local demo only.
+- JSON Server does not provide real backend security.
+- Role checks are enforced in the frontend for routing/demo purposes.
+- Data persistence is local to `db.json`.
+- JSON Server data is local mock data; AI analysis is generated from the summarized data sent to Gemini.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Login does not work | Make sure `npm run api` is running on port `3000` |
+| API requests fail | Check `VITE_API_BASE_URL` in `.env.development` |
+| AI request fails | Check `GEMINI_API_KEY`, `GEMINI_MODEL`, and the terminal running `npm run dev` |
+| AI response times out | The AI request has a longer timeout than normal API calls, but slow model responses can still take several seconds |
+| Port `3000` is already in use | Stop the existing process or change the API port and update `VITE_API_BASE_URL` |
+| Page refresh shows 404 after deployment | Add Netlify `_redirects` or configure SPA fallback on the host |
+| GitHub Pages assets do not load | Set the correct `base` value in `vite.config.js` |
+| User cannot access `/admin` | Log in with an account whose `role` is `ADMIN` |
+| Inactive user cannot log in | This is expected; users with `status: "INACTIVE"` are blocked |
+| Build cannot connect to API | Use a deployed API URL, not `localhost`, for production builds |
+
+## Future Backend Migration
+
+The frontend is already organized around services and a central Axios client. A future backend can replace JSON Server while keeping most UI and Redux code stable.
+
 ```mermaid
 flowchart TD
-    A[React + Vite] --> B[Redux Toolkit]
-    B --> C[Services]
-    C --> D[Repositories]
-    D --> E[Axios]
-    E --> F[JSON Server]
-    F --> G[db.json]
+    A[Current React App] --> B[Redux Toolkit]
+    B --> C[Feature Services]
+    C --> D[Axios Client]
+    D --> E[Today: JSON Server]
+    E --> F[(db.json)]
+
+    D --> G[Future: Express API]
+    G --> H[JWT Auth Middleware]
+    G --> I[RBAC Middleware]
+    G --> J[(MongoDB)]
 ```
-Future
-```mermaid
-flowchart TD
-    A[React + Vite] --> B[Redux Toolkit]
-    B --> C[Services]
-    C --> D[Repositories]
-    D --> E[Axios]
-    E --> F[Express API]
-    F --> G[JWT Middleware]
-    F --> H[MongoDB]
-```
-Migration rule
-Do not rewrite the frontend domain logic just because the backend changes.
-The main expected changes will be:
-API endpoint configuration
-Repository/API implementation
-Authentication implementation
-JWT token handling
-Backend validation
-MongoDB persistence
----
-21. Security Roadmap
-Current mini project limitations
-The current JSON Server implementation is for educational purposes.
-It does not provide production-grade:
-Password hashing
-JWT authentication
-Server-side authorization
-Secure session management
-Database access control
-Future production security
-```text
-HTTPS
-JWT
-Refresh Tokens
-Password Hashing
-Express Middleware
-RBAC
-MongoDB
-Input Validation
-Rate Limiting
-CORS
-Secure Headers
-Audit Logging
-```
----
-22. UI / UX Direction
-Theme
-The design should communicate:
-Money + Savings + Growth + Wealth
-Suggested visual direction:
-Dark background
-Deep charcoal cards
-Green for savings and positive growth
-Blue for investment/growth
-Amber for warnings
-Red for overspending
-High contrast text
-Subtle borders
-Clean spacing
-Minimal visual noise
-Responsive layouts
-Design principle
-> The user should feel motivated to improve their financial position, not judged for their spending.
----
-23. Coding Standards
-Components
-Keep components small
-Prefer reusable components
-Avoid duplicated UI
-Avoid business logic inside presentation components
-API
-Axios only
-No direct API calls from reusable UI components
-Centralise API configuration
-State
-Redux Toolkit for shared application state
-Local state for local UI concerns
-Avoid unnecessary Redux state
-Configuration
-Centralise:
-Roles
-Categories
-Budget thresholds
-Theme
-API URLs
-Application constants
-Business logic
-Keep calculations in utilities/services:
-```text
-calculations.js
-insightEngine.js
-budgetRules.js
-```
-Do not duplicate financial calculations across pages.
----
-24. Quality Checklist
-Before considering the project complete:
-Authentication
-[ ] Signup works
-[ ] Login works
-[ ] Logout works
-[ ] Validation works
-[ ] Duplicate email handled
-[ ] Protected routes work
-[ ] Role-based routes work
-Transactions
-[ ] Create
-[ ] Read
-[ ] Update
-[ ] Delete
-[ ] Search
-[ ] Category filter
-[ ] Type filter
-[ ] Date filter
-[ ] Loading state
-[ ] Error state
-Budgets
-[ ] Create budget
-[ ] Edit budget
-[ ] Delete budget
-[ ] Progress calculation
-[ ] Warning state
-[ ] Critical state
-[ ] Overspend state
-Savings
-[ ] Create goal
-[ ] Update goal
-[ ] Track progress
-[ ] Remaining amount
-[ ] Goal completion
-Dashboard
-[ ] Income
-[ ] Expenses
-[ ] Savings
-[ ] Investable amount
-[ ] Budget health
-[ ] Recent transactions
-[ ] Savings goals
-[ ] Financial insights
-Analytics
-[ ] Category chart
-[ ] Monthly chart
-[ ] Income vs expense
-[ ] Weekly trend
-[ ] Summary metrics
-Code Quality
-[ ] No `fetch()`
-[ ] Axios used consistently
-[ ] No hardcoded API URLs
-[ ] No duplicated business logic
-[ ] Reusable components
-[ ] Configurable rules
-[ ] Clean Redux structure
-[ ] Repository/service separation
-Deployment
-[ ] Production build works
-[ ] Environment variables configured
-[ ] GitHub repository updated
-[ ] Deployment successful
-[ ] README updated
----
-25. Assignment Rubric Mapping
-Assignment Requirement	WealthTrack Implementation
-Authentication	Login + Signup + Validation + Protected Routes
-Transaction CRUD	Axios + Redux + Repository/Service architecture
-Budget Planner	Category budgets + progress + alerts
-AI Insights	Dynamic rule-based insight engine
-Dashboard Charts	Recharts + live Redux data
-Income vs Expense	Dynamic financial calculations
-Filtering	Category + Type + Date Range + Search
-Role Management	USER + ADMIN + RoleGuard
-UI/UX	Responsive dark wealth-focused design
-React Structure	Feature-based modular architecture
-API/Data Handling	Axios + JSON REST API + loading/error states
-Future scalability	Repository layer + service layer + configuration
-Future backend	Express + MongoDB compatible
-Future authentication	JWT compatible architecture
----
-26. Success Criteria
-The project should demonstrate this complete user journey:
-```mermaid
-flowchart TD
-    A[Signup] --> B[Login]
-    B --> C[Dashboard]
 
-    C --> D[Add Income]
-    C --> E[Add Expense]
+Expected future changes:
 
-    D --> F[Updated Financial Summary]
-    E --> F
+- Replace mock auth with `/auth/login` and `/auth/signup`
+- Store JWT securely and attach it through Axios interceptors
+- Enforce authorization on the backend
+- Hash passwords before saving users
+- Move validation and business rules to API endpoints
+- Replace `db.json` persistence with MongoDB collections
 
-    F --> G[Create Budget]
-    G --> H[Budget Progress]
+## Quality Checklist
 
-    E --> I[Create Savings Goal]
-    I --> J[Savings Progress]
+- Run the app with both `npm run api` and `npm run dev`
+- Test login with the user and admin demo accounts
+- Confirm inactive users cannot log in
+- Add, edit, and delete transactions
+- Add, edit, and delete budgets
+- Add savings goals and contributions
+- Check dashboard totals after data changes
+- Check analytics monthly and yearly modes
+- Check admin route with admin and non-admin users
+- Run `npm run lint`
+- Run `npm run build`
 
-    F --> K[Analytics]
-    F --> L[AI Insights]
+## Project Status
 
-    K --> M[Understand Spending]
-    L --> N[Improve Financial Habits]
+| Area | Status |
+| --- | --- |
+| React + Vite setup | Complete |
+| Routing | Complete |
+| Protected routes | Complete |
+| Role guard | Complete |
+| Auth flow | Complete for mock API |
+| Transactions | Complete |
+| Budgets | Complete |
+| Savings goals | Complete |
+| Analytics | Complete |
+| Rule-based insights | Complete |
+| Admin screens | Implemented |
+| Production backend | Planned |
+| JWT authentication | Planned |
+| MongoDB persistence | Planned |
 
-    H --> O[Control Spending]
-    J --> P[Build Savings]
+## Final Note
 
-    O --> Q[Build Wealth]
-    P --> Q
-```
----
-27. Product Roadmap Beyond the Mini Project
-Version 1 — Mini Project
-React
-JSON API
-Authentication
-RBAC
-Transactions
-Budgets
-Savings Goals
-Analytics
-Rule-based insights
-Version 2 — Backend
-Node.js
-Express
-MongoDB
-JWT
-Password hashing
-Server-side RBAC
-API validation
-Version 3 — Smart Finance
-Real AI insights
-Recurring transactions
-Automated alerts
-Monthly financial reports
-Email notifications
-Version 4 — Wealth Platform
-Investment tracking
-Mutual fund tracking
-Stock portfolio tracking
-Net worth tracking
-SIP goals
-Financial goal planning
-Bank/UPI integrations where appropriate
----
-28. Final Architecture Principle
-> **Build simple today, but don't build disposable code.**
-The mini project should be easy enough to complete within the assignment timeline while maintaining clear boundaries for future evolution.
-```text
-                WEALTHTRACK
-                     │
-         ┌───────────┼───────────┐
-         ↓           ↓           ↓
-       TRACK        SAVE       GROW
-         │           │           │
-    Transactions   Budgets    Investments
-    Income         Goals      Future Module
-         │           │           │
-         └───────────┼───────────┘
-                     ↓
-             Financial Health
-                     ↓
-               AI Insights
-                     ↓
-              Better Habits
-                     ↓
-                Build Wealth
-```
----
-29. Project Status
-Area	Status
-Product vision	🟢 Defined
-Technology stack	🟢 Defined
-UI direction	🟢 Defined
-Architecture	🟢 Defined
-Data model	🟢 Defined
-Authentication design	🟢 Defined
-RBAC design	🟢 Defined
-API strategy	🟢 Defined
-MongoDB migration strategy	🟢 Defined
-Development	🔴 Not started
-Testing	🔴 Not started
-Deployment	🔴 Not started
----
-30. Next Step
-Start implementation with:
-Milestone 1 — Vite + React + Project Foundation
-Create Vite application
-Install dependencies
-Create folder structure
-Configure Bootstrap
-Configure React Router
-Configure Redux Toolkit
-Create Axios client
-Create theme/config files
-Build responsive dark layout
-Add initial routes
-Start JSON Server setup
-Once the foundation is stable, build each feature incrementally and update this `README.md` as the source of truth for the project.
+WealthTrack is currently a complete mini-project finance dashboard backed by JSON Server. The codebase keeps API access centralized through Axios and separates feature logic into Redux slices and services, making it ready for a real backend migration later.

@@ -28,7 +28,7 @@
       "email": "vickytest@example.com",
       "password": "Password@123",
       "role": "USER",
-      "status": "INACTIVE",
+      "status": "ACTIVE",
       "currency": "INR",
       "createdAt": "2026-08-19T15:16:49.983Z",
       "id": "May3ExgTXek"
@@ -338,6 +338,26 @@
       "date": "2026-08-22",
       "description": "Saving for Emergency Fund",
       "createdAt": "2026-08-23T12:10:03.847Z"
+    },
+    {
+      "userId": "USR001",
+      "type": "INCOME",
+      "amount": 5000,
+      "categoryId": "CAT012",
+      "date": "2026-08-24",
+      "note": "Website modification",
+      "createdAt": "2026-08-24T15:22:07.090Z",
+      "id": "lgmOZNCBNnA"
+    },
+    {
+      "userId": "USR001",
+      "type": "EXPENSE",
+      "amount": 3000,
+      "categoryId": "CAT002",
+      "date": "2026-08-24",
+      "note": "",
+      "createdAt": "2026-08-24T15:22:38.476Z",
+      "id": "lQ7EcG0aCSM"
     }
   ],
   "budgets": [
@@ -370,11 +390,11 @@
       "limit": 2000
     },
     {
-      "id": "BDG005",
       "userId": "USR001",
       "categoryId": "CAT005",
       "month": "2026-08",
-      "limit": 2500
+      "limit": 5000,
+      "id": "BDG005"
     },
     {
       "id": "BDG006",

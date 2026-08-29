@@ -18,6 +18,7 @@ import {
 import { fetchTransactions } from "../features/transactions/transactionSlice";
 import { fetchBudgets } from "../features/budgets/budgetSlice";
 import { getCategories } from "../features/transactions/categoryService";
+import AIFinancialAssistant from "../components/ai/AIFinancialAssistant";
 
 const EMPTY_ARRAY = [];
 
@@ -785,6 +786,90 @@ const Insights = () => {
         item.utilization >=
           80
     );
+
+  /* ==========================================================
+     AI FINANCIAL DATA
+  ========================================================== */
+
+  const aiFinancialData = useMemo(() => {
+    return {
+      userId,
+      period: {
+        type: viewMode,
+        label: periodLabel,
+      },
+      income: {
+        amount: income,
+        transactionCount: selectedTransactions.filter(
+          (transaction) => transaction.type === "INCOME"
+        ).length,
+      },
+      expenses: {
+        amount: expenses,
+        transactionCount: selectedTransactions.filter(
+          (transaction) => transaction.type === "EXPENSE"
+        ).length,
+        ratio: expenseRatio,
+      },
+      savings: {
+        amount: savings,
+        transactionCount: selectedTransactions.filter(
+          (transaction) => transaction.type === "SAVINGS"
+        ).length,
+        rate: savingsRate,
+      },
+      cashFlow: {
+        net: netCashFlow,
+        afterSavings: remainingAfterSavings,
+      },
+      budget: {
+        total: totalBudget,
+        spent: totalBudgetSpent,
+        remaining: totalBudgetRemaining,
+        utilization: budgetUtilization,
+      },
+      topExpenseCategory: topExpenseCategory
+        ? {
+            name: topExpenseCategory.name,
+            amount: topExpenseCategory.amount,
+            percentage: topExpenseCategory.percentage,
+          }
+        : null,
+      budgetWarnings: {
+        overBudget: overBudgetCategories.map((item) => ({
+          category: item.name,
+          budget: item.limit,
+          spent: item.spent,
+          utilization: item.utilization,
+        })),
+        nearBudget: nearBudgetCategories.map((item) => ({
+          category: item.name,
+          budget: item.limit,
+          spent: item.spent,
+          utilization: item.utilization,
+        })),
+      },
+    };
+  }, [
+    userId,
+    viewMode,
+    periodLabel,
+    income,
+    expenses,
+    savings,
+    expenseRatio,
+    savingsRate,
+    netCashFlow,
+    remainingAfterSavings,
+    totalBudget,
+    totalBudgetSpent,
+    totalBudgetRemaining,
+    budgetUtilization,
+    topExpenseCategory,
+    overBudgetCategories,
+    nearBudgetCategories,
+    selectedTransactions,
+  ]);
 
   /* ==========================================================
      LARGEST TRANSACTION
@@ -1959,6 +2044,14 @@ const Insights = () => {
         </div>
 
       </section>
+
+      {/* ======================================================
+          AI FINANCIAL ASSISTANT
+      ====================================================== */}
+
+      <AIFinancialAssistant
+        financialData={aiFinancialData}
+      />
 
       {/* ======================================================
           LARGEST EXPENSE + RECENT EXPENSES
