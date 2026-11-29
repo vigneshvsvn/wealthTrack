@@ -188,6 +188,8 @@ the UI:
 - Backend `goalName` becomes the UI's `name`.
 - Backend `currentAmount` becomes the UI's `savedAmount`.
 - Writes map `name` back to `goalName`.
+- Linked savings transactions include `savingsGoalId`; the backend recalculates
+  the goal's current amount and status.
 
 This boundary mapping lets screens use their existing UI-friendly fields
 without sending JSON Server query conventions to the backend.
@@ -223,8 +225,10 @@ period selection but means the screens need the complete transaction set.
   them with category limits.
 - Insights derives comparisons and warnings from selected-period transactions
   and budgets.
-- Savings displays total savings transactions independently from the backend
-  savings-goal `currentAmount`.
+- Dashboard displays period Income, Expense, Savings, Balance, and Budget
+  Remaining cards. Period balance is calculated as
+  `Income - Expense - Savings`.
+- Savings displays total savings transactions and linked goal progress.
 
 The backend's `GET /budgets/utilization` currently does not filter transaction
 spending by the budget's month/year. The frontend Budgets page therefore
@@ -308,13 +312,10 @@ Available frontend scripts:
 
 ## 14. Current technical limitations
 
-1. The backend does not expose a savings-goal contribution operation or a way
-   to update `currentAmount`. A savings transaction is not associated with a
-   goal.
-2. The frontend profile preferences are local-only and do not update the
+1. The frontend profile preferences are local-only and do not update the
    backend profile or consistently control currency formatting.
-3. Several pages calculate summaries client-side rather than using the
+2. Several pages calculate summaries client-side rather than using the
    dedicated dashboard aggregation endpoints.
-4. The backend npm test script is a placeholder; there is no configured
+3. The backend npm test script is a placeholder; there is no configured
    backend test suite. Frontend lint may report existing issues outside the
    API integration code.

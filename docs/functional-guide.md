@@ -58,7 +58,9 @@ From **Transactions**, use the form beside the transaction list:
 2. Enter an amount of at least 1.
 3. Choose an active category whose type matches the selected transaction type.
 4. Choose a date and optionally enter a note.
-5. Submit. The entry is created for the authenticated account.
+5. For **Savings**, optionally select one of the user's savings goals. Select
+   **General savings (no goal)** to leave it unlinked.
+6. Submit. The entry is created for the authenticated account.
 
 The edit action opens the same form with the selected transaction's values.
 Delete asks for confirmation before removing the record. A successful change is
@@ -109,16 +111,19 @@ The Savings page provides two views of backend-supported data:
   date, current amount, and progress.
 
 To record a savings transaction, open **Transactions**, choose **Savings**,
-and select a category of type `SAVINGS`.
+select a category of type `SAVINGS`, and optionally choose a goal.
 
-### Current goal limitation
+Linked transactions contribute directly to their selected goal:
 
-The backend does not currently link a savings transaction to a specific goal
-and does not expose an endpoint to change a goal's `currentAmount`. As a result,
-the goal progress bar displays the current amount returned by the backend; it
-does not increase when a general savings transaction is recorded. Savings
-activity totals are shown separately and are not represented as goal
-contributions.
+- Creating or editing the amount/date updates the goal's current amount.
+- Moving a transaction to another goal subtracts from the old goal and adds to
+  the new goal.
+- Unlinking or deleting a transaction removes it from the goal total.
+- The goal becomes **COMPLETED** when its current amount reaches its target;
+  otherwise it remains **ACTIVE**.
+
+General savings transactions do not belong to a goal, but they are still
+included in savings activity and dashboard/analytics savings totals.
 
 ## 7. Dashboard, analytics, and insights
 

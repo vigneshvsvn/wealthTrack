@@ -10,6 +10,8 @@ retained as legacy demo data and is not used by the app.
 
 - [Functional guide](docs/functional-guide.md): user workflows, screen behavior,
   validation, and current feature limitations.
+- [User guide](docs/user-guide.md): step-by-step instructions for login,
+  budgets, savings goals, transactions, insights, AI, and logout.
 - [Technical guide](docs/technical-guide.md): architecture, request flow,
   authentication, API integration, data mapping, setup, and development notes.
 - [Deployment guide](docs/deployment-guide.md): step-by-step production build
@@ -69,10 +71,10 @@ configured API base URL. Feature services unwrap the backend response envelope
 and normalize MongoDB IDs for the UI. See `backend/docs/api.md` in the local
 workspace or the backend repository for routes, payloads, and validation rules.
 
-Savings goals and savings transactions are supported by the backend. The
-current backend does not associate transactions with individual goals or
-provide a goal-contribution endpoint, so goal progress uses the `currentAmount`
-returned by the API.
+Savings goals and savings transactions are linked. When a **Savings**
+transaction is created or edited, the form can select a goal (or remain a
+general savings transaction). Linked transaction changes automatically
+recalculate the goal's `currentAmount` and status.
 
 ## Frontend commands
 

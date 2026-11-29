@@ -57,7 +57,7 @@ Project modules:
 Current behavior:
 - Login/register use /api/v1/auth and authenticated requests include the returned bearer token.
 - The backend scopes transactions, budgets, and savings goals to the authenticated user.
-- Savings goal contributions are not implemented by the backend; do not make up API routes for them.
+- Savings transactions can be linked to an authenticated user's savings goal with savingsGoalId; the backend recalculates the linked goal progress.
 - Analytics and Insights are calculated from transactions, budgets, and categories.
 - Insights includes rule-based cards plus the WealthTrack AI assistant.
 - The AI assistant sends summarized period data and a user question to the Gemini function.
