@@ -254,7 +254,9 @@ environment variable and must never be prefixed with `VITE_`.
 1. In Netlify site environment variables, add `GEMINI_API_KEY` with your
    Gemini API key.
 2. Optionally add `GEMINI_MODEL` with the model identifier supported by your
-   Gemini account. If omitted, the function uses its code default.
+   Gemini account. This is a public model identifier, not a credential; the
+   Netlify config excludes only this variable from secret scanning. If omitted,
+   the function uses its code default.
 3. Trigger a new deploy so the function is built with the updated environment.
 4. From the deployed site's Insights page, test AI analysis.
 

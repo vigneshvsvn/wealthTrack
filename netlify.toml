@@ -3,6 +3,9 @@
   publish = "dist"
   functions = "src/netlify/functions"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "GEMINI_MODEL"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
