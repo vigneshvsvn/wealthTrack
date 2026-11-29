@@ -351,10 +351,28 @@ function Dashboard() {
   }, [selectedTransactions]);
 
   // =========================================================
+  // SAVINGS
+  // =========================================================
+
+  const periodSavings = useMemo(() => {
+    return selectedTransactions
+      .filter(
+        (transaction) =>
+          String(transaction.type).toUpperCase() === "SAVINGS"
+      )
+      .reduce(
+        (total, transaction) =>
+          total + Number(transaction.amount || 0),
+        0
+      );
+  }, [selectedTransactions]);
+
+  // =========================================================
   // BALANCE
   // =========================================================
 
-  const periodBalance = periodIncome - periodExpense;
+  const periodBalance =
+    periodIncome - periodExpense - periodSavings;
 
   // =========================================================
   // TOTAL BUDGET
@@ -373,14 +391,16 @@ function Dashboard() {
   // =========================================================
 
   const budgetRemaining =
-    totalBudget - periodExpense;
+    totalBudget > 0
+      ? totalBudget - periodExpense
+      : 0;
 
   // =========================================================
   // INCOME AFTER SPENDING
   // =========================================================
 
   const incomeAfterSpending =
-    periodIncome - periodExpense;
+    periodIncome - periodExpense - periodSavings;
 
   // =========================================================
   // EXPENSE BY CATEGORY
@@ -644,7 +664,7 @@ function Dashboard() {
           SUMMARY CARDS
       ===================================================== */}
 
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
 
         {/* INCOME */}
 
@@ -692,6 +712,32 @@ function Dashboard() {
 
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-950/60 text-red-400">
               <FiArrowDownRight className="text-xl" />
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* SAVINGS */}
+
+        <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+
+          <div className="flex items-center justify-between">
+
+            <div>
+
+              <p className="text-xs text-slate-400">
+                {periodTitle} Savings
+              </p>
+
+              <p className="mt-3 text-2xl font-bold text-blue-400">
+                {formatCurrency(periodSavings)}
+              </p>
+
+            </div>
+
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-950/60 text-blue-400">
+              <FiDollarSign className="text-xl" />
             </div>
 
           </div>

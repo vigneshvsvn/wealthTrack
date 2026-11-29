@@ -2,9 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signupUser } from "../features/auth/authService";
 
-const sleep = (milliseconds) =>
-  new Promise((resolve) => setTimeout(resolve, milliseconds));
-
 function Signup() {
   const navigate = useNavigate();
 
@@ -44,6 +41,14 @@ function Signup() {
       return "Password must contain at least 8 characters.";
     }
 
+    if (
+      !/[A-Z]/.test(formData.password) ||
+      !/[a-z]/.test(formData.password) ||
+      !/[0-9]/.test(formData.password)
+    ) {
+      return "Password must include uppercase, lowercase, and numeric characters.";
+    }
+
     if (formData.password !== formData.confirmPassword) {
       return "Passwords do not match.";
     }
@@ -51,93 +56,38 @@ function Signup() {
     return "";
   };
 
-const handleSubmit = async (event) => {
-  event.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError("");
+    setSuccess("");
 
-  console.log("STEP 1: FORM SUBMITTED");
+    const validationError = validateForm();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
 
-  setError("");
-  setSuccess("");
+    try {
+      setLoading(true);
+      await signupUser({
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+      });
 
-  // await sleep(10000);
-
-  console.log("STEP 2: STARTING VALIDATION");
-
-  const validationError = validateForm();
-
-  if (validationError) {
-    console.log("VALIDATION FAILED:", validationError);
-
-    setError(validationError);
-
-    return;
-  }
-
-  setSuccess("Validation successful...");
-
-  console.log("STEP 3: VALIDATION PASSED");
-
-  // await sleep(10000);
-
-  try {
-    setLoading(true);
-
-    console.log("STEP 4: PREPARING USER DATA");
-
-    const newUser = {
-      firstName: formData.firstName.trim(),
-      lastName: formData.lastName.trim(),
-      email: formData.email.trim().toLowerCase(),
-      password: formData.password,
-      role: "USER",
-      status: "ACTIVE",
-      currency: "INR",
-      createdAt: new Date().toISOString(),
-    };
-
-    console.log("USER DATA:", newUser);
-
-    setSuccess("Preparing account creation...");
-
-    // await sleep(10000);
-
-    console.log("STEP 5: CALLING signupUser()");
-
-    setSuccess("Connecting to API...");
-    
-    // await sleep(10000);
-
-    const createdUser = await signupUser(newUser);
-
-    console.log("STEP 6: API SUCCESS");
-    console.log("CREATED USER:", createdUser);
-
-    // await sleep(10000);
-    setSuccess(
-      "Account created successfully. Redirecting to login in 10sec..."
-    );
-
-    await sleep(10000);
-
-    console.log("STEP 7: NAVIGATING TO LOGIN");
-
-    navigate("/login", {
-      replace: true,
-    });
-
-  } catch (error) {
-    console.error("STEP ERROR:", error);
-
-    setError(
-      error.message || "Unable to create account."
-    );
-
-  } finally {
-    setLoading(false);
-
-    console.log("STEP 8: FINALLY EXECUTED");
-  }
-};
+      setSuccess("Account created successfully. Redirecting to sign in...");
+      navigate("/login", { replace: true });
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+          error.message ||
+          "Unable to create account.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="min-h-screen bg-slate-950 px-4 py-10 text-white">
       <div className="mx-auto max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
@@ -180,6 +130,7 @@ const handleSubmit = async (event) => {
               <input
                 type="text"
                 name="firstName"
+                minLength={2}
                 value={formData.firstName}
                 onChange={handleChange}
                 placeholder="First name"
@@ -195,6 +146,7 @@ const handleSubmit = async (event) => {
               <input
                 type="text"
                 name="lastName"
+                minLength={2}
                 value={formData.lastName}
                 onChange={handleChange}
                 placeholder="Last name"

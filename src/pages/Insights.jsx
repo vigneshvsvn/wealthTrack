@@ -5,7 +5,6 @@ import {
   FiArrowDownRight,
   FiArrowUpRight,
   FiBarChart2,
-  FiCalendar,
   FiCheckCircle,
   FiDollarSign,
   FiTarget,
@@ -142,10 +141,7 @@ const Insights = () => {
     (state) => state.auth?.user
   );
 
-  const userId =
-    user?.id ||
-    user?.userId ||
-    "USR001";
+  const userId = user?.id || user?.userId;
 
   /* ==========================================================
      REDUX DATA
@@ -196,6 +192,8 @@ const Insights = () => {
   useEffect(() => {
     const loadInsightsData =
       async () => {
+        if (!userId) return;
+
         try {
           setLoading(true);
           setError("");
@@ -211,13 +209,9 @@ const Insights = () => {
               : []
           );
 
-          dispatch(
-            fetchTransactions(userId)
-          );
+          dispatch(fetchTransactions());
 
-          dispatch(
-            fetchBudgets(userId)
-          );
+          dispatch(fetchBudgets());
         } catch (err) {
           console.error(
             "Insights data loading failed:",

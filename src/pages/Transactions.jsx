@@ -192,7 +192,7 @@ function Transactions() {
         </h1>
 
         <p className="mt-1 text-sm text-slate-400">
-          Track your income and expenses and stay in control
+          Track your income, expenses, and savings and stay in control
           of your money.
         </p>
       </div>
@@ -258,7 +258,9 @@ function Transactions() {
                         <div
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${transaction.type === "INCOME"
                             ? "bg-emerald-950/60 text-emerald-400"
-                            : "bg-red-950/60 text-red-400"
+                            : transaction.type === "SAVINGS"
+                              ? "bg-blue-950/60 text-blue-400"
+                              : "bg-red-950/60 text-red-400"
                             }`}
                         >
                           {transaction.type === "INCOME" ? (
@@ -287,7 +289,9 @@ function Transactions() {
                           <p
                             className={`font-semibold ${transaction.type === "INCOME"
                               ? "text-emerald-400"
-                              : "text-red-400"
+                              : transaction.type === "SAVINGS"
+                                ? "text-blue-400"
+                                : "text-red-400"
                               }`}
                           >
                             {transaction.type === "INCOME"
@@ -336,6 +340,7 @@ function Transactions() {
 
         <div>
           <TransactionForm
+            key={editingTransaction?.id || "new"}
             transaction={editingTransaction}
             onSuccess={() =>
               setEditingTransaction(null)

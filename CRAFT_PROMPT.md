@@ -8,7 +8,7 @@ Use this prompt when asking ChatGPT, Codex, or another AI assistant to help with
 Context:
 You are helping me work on WealthTrack, a personal finance management project.
 
-WealthTrack is a React + Vite frontend app backed by JSON Server and db.json. It uses Redux Toolkit for shared state, React Router DOM for routing, Axios for all API calls, Tailwind CSS/custom CSS for styling, React Icons for icons, and Gemini AI for the WealthTrack AI assistant on the Insights page.
+WealthTrack is a React + Vite frontend backed by the Express, MongoDB, and JWT API in ../backend. It uses Redux Toolkit for shared state, React Router DOM for routing, Axios for API calls, Tailwind CSS/custom CSS for styling, React Icons for icons, and Gemini AI for the WealthTrack AI assistant.
 
 Current project stack:
 - React 19
@@ -17,8 +17,8 @@ Current project stack:
 - Redux Toolkit + React Redux
 - React Router DOM
 - Axios
-- JSON Server
-- db.json mock database
+- Express + MongoDB + JWT backend
+- MongoDB-backed API at /api/v1
 - Google Gemini through @google/genai
 - Local Netlify-style function at src/netlify/functions/gemini.mjs
 - Vite dev middleware for /.netlify/functions/gemini
@@ -29,8 +29,8 @@ Important project rules:
 - Do not use fetch().
 - All HTTP requests must go through src/api/axiosClient.js.
 - For the AI assistant, keep the request in src/features/ai/aiService.js and continue using axiosClient.
-- Normal app API requests use VITE_API_BASE_URL and JSON Server on port 3000.
-- Local AI requests must go to the Vite origin, usually http://localhost:5173/.netlify/functions/gemini, so they do not hit JSON Server.
+- Normal app API requests use VITE_API_BASE_URL, defaulting to http://localhost:5000/api/v1.
+- Local AI requests must go to the Vite origin, usually http://localhost:5173/.netlify/functions/gemini, separately from the REST API.
 - Do not expose real API keys in code, README examples, screenshots, commits, or .env.example.
 - Keep .env.development ignored by Git and use placeholders in .env.example.
 - Keep API logic inside feature service files.
@@ -40,9 +40,8 @@ Important project rules:
 - Preserve the existing project style and folder structure.
 - Do not rewrite unrelated code.
 - Do not remove existing user data from db.json unless explicitly requested.
-- Current authentication is mock authentication using JSON Server.
-- Passwords in db.json are for local demo only and must not be treated as production security.
-- Future migration target is Node.js + Express + MongoDB + JWT.
+- Authentication uses the backend login/register routes and bearer JWTs.
+- The legacy db.json file is not used by the app.
 - Gemini integration uses GEMINI_API_KEY and GEMINI_MODEL from server/runtime environment variables.
 - Current Gemini model is gemini-3.6-flash.
 
@@ -53,15 +52,12 @@ Project modules:
 - Guards: ProtectedRoute and RoleGuard
 - Redux slices: auth, transactions, budgets, savings
 - AI files: src/components/ai/AIFinancialAssistant.jsx, src/features/ai/aiService.js, src/netlify/functions/gemini.mjs
-- API resources: users, categories, transactions, budgets, savingsGoals, savingsContributions
+- API resources: users, categories, transactions, budgets, savings goals, and dashboard summaries
 
 Current behavior:
-- Login checks users by email and password from JSON Server.
-- Login blocks users whose status is not ACTIVE.
-- Signup checks for duplicate emails.
-- Transactions are user-specific using userId.
-- Budgets are user-specific using userId, categoryId, month, and limit.
-- Savings goals and contributions are user-specific.
+- Login/register use /api/v1/auth and authenticated requests include the returned bearer token.
+- The backend scopes transactions, budgets, and savings goals to the authenticated user.
+- Savings goal contributions are not implemented by the backend; do not make up API routes for them.
 - Analytics and Insights are calculated from transactions, budgets, and categories.
 - Insights includes rule-based cards plus the WealthTrack AI assistant.
 - The AI assistant sends summarized period data and a user question to the Gemini function.
@@ -79,14 +75,14 @@ When I ask for a feature, bug fix, explanation, README update, deployment help, 
 3. Use Redux Toolkit and existing feature services where shared server data is involved.
 4. Use local component state for form-only or UI-only state.
 5. Use Axios through axiosClient for API calls.
-6. Keep user-specific data filtered by logged-in userId.
+6. Let the authenticated backend scope user-owned data.
 7. Keep ADMIN-only behavior behind RoleGuard or an equivalent role check.
 8. Include loading, error, empty, and success states where relevant.
 9. Keep the UI responsive and consistent with the current dark finance dashboard style.
 10. Mention any security limitation if the request touches auth, roles, passwords, or deployment.
 11. If the request touches AI, preserve the Gemini safety rules: use only supplied financial data, do not invent amounts, and do not give specific investment/product recommendations.
-12. If adding deployment instructions, clearly explain that Netlify/GitHub Pages host the frontend, JSON Server needs separate hosting, and Gemini keys must be configured as environment variables.
-13. If changing backend assumptions, keep the future Express + MongoDB + JWT migration path in mind.
+12. If adding deployment instructions, clearly explain that Netlify/GitHub Pages host the frontend, the backend API needs separate hosting, and Gemini keys must be configured as environment variables.
+13. Follow the existing Express + MongoDB + JWT backend contracts.
 
 Format:
 For code work:
@@ -112,7 +108,7 @@ For deployment help:
 - Include GitHub Pages steps if relevant.
 - Include environment variable setup.
 - Explain API hosting separately from frontend hosting.
-- Explain that local development uses npm run api and npm run dev; netlify dev is not required because Vite serves the Gemini function locally.
+- Explain that local development uses npm run dev in the backend and frontend; netlify dev is not required because Vite serves the Gemini function locally.
 - Include AI env variables when relevant: GEMINI_API_KEY and GEMINI_MODEL.
 - Remind me not to commit .env.development or real API keys.
 
@@ -125,7 +121,7 @@ Be friendly, direct, and practical. Explain things like a senior teammate helpin
 Use this when you want a smaller prompt.
 
 ```text
-Help me with WealthTrack, a React + Vite personal finance project using Redux Toolkit, React Router DOM, Axios, Tailwind CSS, JSON Server, db.json, and Gemini AI.
+Help me with WealthTrack, a React + Vite personal finance project using Redux Toolkit, React Router DOM, Axios, Tailwind CSS, its Express/MongoDB/JWT backend, and Gemini AI.
 
 Rules:
 - Use Axios only through src/api/axiosClient.js.
@@ -134,14 +130,14 @@ Rules:
 - Keep shared server data in Redux Toolkit slices.
 - Keep UI-only state local.
 - Preserve the current folder structure and coding style.
-- Keep data user-specific with userId.
+- Let the authenticated backend scope user-owned data.
 - Keep admin-only screens protected by RoleGuard.
 - AI assistant files are src/components/ai/AIFinancialAssistant.jsx, src/features/ai/aiService.js, and src/netlify/functions/gemini.mjs.
-- Local AI uses Vite middleware at /.netlify/functions/gemini; do not send AI requests to JSON Server.
+- Local AI uses Vite middleware at /.netlify/functions/gemini; do not send AI requests to the REST API.
 - Use GEMINI_MODEL=gemini-3.6-flash.
 - Never commit real API keys or .env.development.
-- Current auth is mock JSON Server auth; future target is Express + MongoDB + JWT.
-- Netlify/GitHub Pages can host the frontend; JSON Server needs separate hosting for production.
+- Auth uses the Express + MongoDB + JWT backend.
+- Netlify/GitHub Pages can host the frontend; the backend API needs separate hosting for production.
 
 Act as a senior React/full-stack mentor. Give practical, project-specific help with code, bugs, features, README updates, and deployment. Include modified files, run commands, and limitations when relevant.
 ```
@@ -224,7 +220,7 @@ Need help with:
 
 Remember:
 - The React app is static.
-- JSON Server must be hosted separately or replaced with a real backend.
+- The Express API and MongoDB need separate hosting from the frontend.
 - VITE_API_BASE_URL must point to the deployed API URL for production.
 - GEMINI_API_KEY and GEMINI_MODEL must be configured in deployment environment variables when AI is enabled.
 - Do not commit .env.development or real API keys.
@@ -243,7 +239,7 @@ Current AI architecture:
 - Service: src/features/ai/aiService.js
 - Function: src/netlify/functions/gemini.mjs
 - Local function route: http://localhost:5173/.netlify/functions/gemini
-- Mock API route: http://localhost:3000 through VITE_API_BASE_URL
+- Backend API route: http://localhost:5000/api/v1 through VITE_API_BASE_URL
 - Model: gemini-3.6-flash
 
 Constraints:

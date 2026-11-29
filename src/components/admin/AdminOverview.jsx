@@ -12,11 +12,13 @@ import { getUsers } from "../../features/auth/authService";
 const AdminOverview = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [apiConnected, setApiConnected] = useState(false);
 
   useEffect(() => {
     const loadUsers = async () => {
       try {
         const data = await getUsers();
+        setApiConnected(true);
 
         setUsers(
           Array.isArray(data)
@@ -24,6 +26,7 @@ const AdminOverview = () => {
             : []
         );
       } catch (error) {
+        setApiConnected(false);
         console.error(
           "Unable to load admin overview:",
           error
@@ -151,8 +154,8 @@ const AdminOverview = () => {
           />
 
           <StatusItem
-            label="JSON Server"
-            value="Connected"
+            label="WealthTrack API"
+            value={apiConnected ? "Connected" : "Unavailable"}
           />
 
         </div>

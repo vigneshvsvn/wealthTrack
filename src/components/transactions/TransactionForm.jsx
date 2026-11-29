@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getCategories } from "../../features/transactions/categoryService";
+import { getSavingsGoals } from "../../features/savings/savingsService";
 import {
     addTransaction,
     editTransaction,
@@ -16,6 +17,7 @@ const getInitialFormData = (transaction) => ({
         transaction?.date ||
         new Date().toISOString().split("T")[0],
     note: transaction?.note || "",
+    savingsGoalId: transaction?.savingsGoalId || "",
 });
 
 function TransactionForm({
@@ -42,18 +44,17 @@ function TransactionForm({
 
     const [categoryError, setCategoryError] =
         useState("");
+    const [goals, setGoals] = useState([]);
+    const [goalLoading, setGoalLoading] = useState(false);
+    const [goalError, setGoalError] = useState("");
 
     const [formError, setFormError] = useState("");
 
     const isEditMode = Boolean(transaction);
 
     useEffect(() => {
-        setFormData(getInitialFormData(transaction));
-
-        setFormError("");
-
         dispatch(clearTransactionError());
-    }, [transaction, dispatch]);
+    }, [dispatch]);
 
     useEffect(() => {
         const loadCategories = async () => {
@@ -81,6 +82,24 @@ function TransactionForm({
         loadCategories();
     }, []);
 
+    useEffect(() => {
+        if (formData.type !== "SAVINGS") return;
+
+        const loadGoals = async () => {
+            try {
+                setGoalLoading(true);
+                setGoalError("");
+                setGoals(await getSavingsGoals());
+            } catch (error) {
+                setGoalError("Unable to load savings goals.");
+            } finally {
+                setGoalLoading(false);
+            }
+        };
+
+        loadGoals();
+    }, [formData.type]);
+
     const handleChange = (event) => {
         const { name, value } = event.target;
 
@@ -101,8 +120,8 @@ function TransactionForm({
             return "Amount is required.";
         }
 
-        if (Number(formData.amount) <= 0) {
-            return "Amount must be greater than zero.";
+        if (Number(formData.amount) < 1) {
+            return "Amount must be at least 1.";
         }
 
         if (!Number.isFinite(Number(formData.amount))) {
@@ -157,16 +176,16 @@ function TransactionForm({
             return;
         }
 
-        const transactionData = {
-            userId: user.id,
+            const transactionData = {
             type: formData.type,
             amount: Number(formData.amount),
             categoryId: formData.categoryId,
             date: formData.date,
             note: formData.note.trim(),
-            createdAt:
-                transaction?.createdAt ||
-                new Date().toISOString(),
+            savingsGoalId:
+                formData.type === "SAVINGS"
+                    ? formData.savingsGoalId || null
+                    : null,
         };
 
         try {
@@ -219,7 +238,7 @@ function TransactionForm({
                     <p className="mt-1 text-sm text-slate-500">
                         {isEditMode
                             ? "Update your transaction details."
-                            : "Record your income or expense."}
+                            : "Record your income, expense, or savings."}
                     </p>
                 </div>
 
@@ -252,12 +271,18 @@ function TransactionForm({
                 </div>
             )}
 
+            {goalError && (
+                <div className="rounded-lg border border-red-800 bg-red-950/40 px-4 py-3 text-sm text-red-300">
+                    {goalError}
+                </div>
+            )}
+
             <div>
                 <label className="mb-2 block text-sm text-slate-300">
                     Transaction Type
                 </label>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-3 gap-3">
                     <label
                         className={`cursor-pointer rounded-lg border p-3 text-center ${formData.type === "EXPENSE"
                             ? "border-red-500 bg-red-950/30 text-red-300"
@@ -293,6 +318,24 @@ function TransactionForm({
 
                         💰 Income
                     </label>
+
+                    <label
+                        className={`cursor-pointer rounded-lg border p-3 text-center ${formData.type === "SAVINGS"
+                            ? "border-blue-500 bg-blue-950/30 text-blue-300"
+                            : "border-slate-700 text-slate-400"
+                            }`}
+                    >
+                        <input
+                            type="radio"
+                            name="type"
+                            value="SAVINGS"
+                            checked={formData.type === "SAVINGS"}
+                            onChange={handleChange}
+                            className="sr-only"
+                        />
+
+                        🏦 Savings
+                    </label>
                 </div>
             </div>
 
@@ -306,7 +349,7 @@ function TransactionForm({
                     name="amount"
                     value={formData.amount}
                     onChange={handleChange}
-                    min="0"
+                    min="1"
                     step="0.01"
                     placeholder="Enter amount"
                     className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-emerald-400"
@@ -346,6 +389,30 @@ function TransactionForm({
                         ))}
                 </select>
             </div>
+
+            {formData.type === "SAVINGS" && (
+                <div>
+                    <label className="mb-2 block text-sm text-slate-300">
+                        Savings Goal <span className="text-slate-500">(optional)</span>
+                    </label>
+                    <select
+                        name="savingsGoalId"
+                        value={formData.savingsGoalId}
+                        onChange={handleChange}
+                        disabled={goalLoading}
+                        className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-blue-400"
+                    >
+                        <option value="">
+                            {goalLoading ? "Loading goals..." : "General savings (no goal)"}
+                        </option>
+                        {goals.map((goal) => (
+                            <option key={goal.id} value={goal.id}>
+                                {goal.name}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            )}
 
             <div>
                 <label className="mb-2 block text-sm text-slate-300">

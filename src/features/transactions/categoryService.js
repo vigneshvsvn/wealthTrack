@@ -1,4 +1,7 @@
-import axiosClient from "../../api/axiosClient";
+import axiosClient, {
+  getResponseData,
+  normalizeResource,
+} from "../../api/axiosClient";
 
 /* ============================================================
    GET ACTIVE CATEGORIES
@@ -7,14 +10,8 @@ import axiosClient from "../../api/axiosClient";
 ============================================================ */
 
 export const getCategories = async () => {
-  const response = await axiosClient.get(
-    "/categories"
-  );
-
-  return response.data.filter(
-    (category) =>
-      category.isActive === true
-  );
+  const response = await axiosClient.get("/categories");
+  return getResponseData(response).map(normalizeResource);
 };
 
 /* ============================================================
@@ -25,12 +22,8 @@ export const getCategories = async () => {
 
 export const getAllCategories =
   async () => {
-    const response =
-      await axiosClient.get(
-        "/categories"
-      );
-
-    return response.data;
+    const response = await axiosClient.get("/categories/management");
+    return getResponseData(response).map(normalizeResource);
   };
 
 /* ============================================================
@@ -45,7 +38,7 @@ export const createCategory =
         categoryData
       );
 
-    return response.data;
+    return normalizeResource(getResponseData(response));
   };
 
 /* ============================================================
@@ -57,11 +50,15 @@ export const updateCategory =
     categoryId,
     categoryData
   ) => {
-    const response =
-      await axiosClient.patch(
-        `/categories/${categoryId}`,
-        categoryData
-      );
+    const response = await axiosClient.put(
+      `/categories/${categoryId}`,
+      categoryData,
+    );
 
-    return response.data;
+    return normalizeResource(getResponseData(response));
   };
+
+export const deleteCategory = async (categoryId) => {
+  await axiosClient.delete(`/categories/${categoryId}`);
+  return categoryId;
+};

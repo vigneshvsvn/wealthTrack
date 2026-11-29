@@ -20,6 +20,7 @@ export const generateFinancialInsight = async ({
     },
     {
       timeout: 60000,
+      baseURL: window.location.origin,
     }
   );
 

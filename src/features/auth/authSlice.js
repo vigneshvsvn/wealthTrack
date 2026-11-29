@@ -1,8 +1,28 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const getStoredUser = () => {
+  const token = localStorage.getItem("wealthtrack_token");
+  const storedUser = localStorage.getItem("wealthtrack_user");
+
+  if (!token || !storedUser) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(storedUser);
+  } catch (error) {
+    console.error("Unable to restore the saved user session:", error);
+    localStorage.removeItem("wealthtrack_token");
+    localStorage.removeItem("wealthtrack_user");
+    return null;
+  }
+};
+
+const storedUser = getStoredUser();
+
 const initialState = {
-  user: null,
-  isAuthenticated: false,
+  user: storedUser,
+  isAuthenticated: Boolean(storedUser),
   loading: false,
   error: null,
 };

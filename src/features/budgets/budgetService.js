@@ -1,29 +1,57 @@
-import axiosClient from "../../api/axiosClient";
+import axiosClient, {
+  getResponseData,
+  normalizeResource,
+} from "../../api/axiosClient";
 
-export const getBudgets = async (userId) => {
-  const response = await axiosClient.get(
-    `/budgets?userId=${encodeURIComponent(userId)}`
-  );
+const normalizeBudget = (budget) => {
+  const normalized = normalizeResource(budget);
+  const category =
+    budget.categoryId && typeof budget.categoryId === "object"
+      ? normalizeResource(budget.categoryId)
+      : null;
 
-  return response.data;
+  const month = String(budget.month).padStart(2, "0");
+
+  return {
+    ...normalized,
+    categoryId: category?.id ?? budget.categoryId,
+    category,
+    month: `${budget.year}-${month}`,
+    limit: budget.amount,
+  };
+};
+
+const toApiBudget = ({ month, limit, ...budgetData }) => {
+  const [year, monthNumber] = month.split("-").map(Number);
+  return {
+    ...budgetData,
+    amount: Number(limit),
+    month: monthNumber,
+    year,
+  };
+};
+
+export const getBudgets = async () => {
+  const response = await axiosClient.get("/budgets");
+  return getResponseData(response).map(normalizeBudget);
 };
 
 export const addBudget = async (budgetData) => {
   const response = await axiosClient.post(
     "/budgets",
-    budgetData
+    toApiBudget(budgetData),
   );
 
-  return response.data;
+  return normalizeBudget(getResponseData(response));
 };
 
 export const editBudget = async (budgetId, budgetData) => {
   const response = await axiosClient.put(
     `/budgets/${budgetId}`,
-    budgetData
+    toApiBudget(budgetData),
   );
 
-  return response.data;
+  return normalizeBudget(getResponseData(response));
 };
 
 export const deleteBudget = async (budgetId) => {

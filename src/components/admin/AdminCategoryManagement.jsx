@@ -358,7 +358,6 @@ const AdminCategoryManagement = () => {
         } else {
           const newCategory =
             await createCategory({
-              id: `CAT-${Date.now()}`,
               name,
               type:
                 formData.type,

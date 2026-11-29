@@ -5,7 +5,6 @@ import {
   FiArrowDownRight,
   FiArrowUpRight,
   FiBarChart2,
-  FiCalendar,
   FiDollarSign,
   FiPieChart,
   FiTarget,
@@ -160,10 +159,7 @@ const Analytics = () => {
     (state) => state.auth?.user
   );
 
-  const userId =
-    user?.id ||
-    user?.userId ||
-    "USR001";
+  const userId = user?.id || user?.userId;
 
   /* ============================================================
      REDUX
@@ -209,6 +205,8 @@ const Analytics = () => {
 
   useEffect(() => {
     const loadAnalyticsData = async () => {
+      if (!userId) return;
+
       try {
         setLoading(true);
         setError("");
@@ -222,13 +220,9 @@ const Analytics = () => {
             : []
         );
 
-        dispatch(
-          fetchTransactions(userId)
-        );
+        dispatch(fetchTransactions());
 
-        dispatch(
-          fetchBudgets(userId)
-        );
+        dispatch(fetchBudgets());
       } catch (err) {
         console.error(
           "Unable to load analytics:",
@@ -393,18 +387,11 @@ const Analytics = () => {
   );
 
   const netCashFlow =
-    totalIncome - totalExpense;
+    totalIncome - totalExpense - totalSavings;
 
   const savingsRate =
     totalIncome > 0
       ? (totalSavings /
-          totalIncome) *
-        100
-      : 0;
-
-  const expenseRatio =
-    totalIncome > 0
-      ? (totalExpense /
           totalIncome) *
         100
       : 0;

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
-import { loginUser } from "../features/auth/authService";
+import { loginUser, logoutUser } from "../features/auth/authService";
 import {
   loginStart,
   loginSuccess,
@@ -54,8 +54,13 @@ function Login() {
 
       navigate("/dashboard");
     } catch (error) {
+      logoutUser();
       dispatch(
-        loginFailure(error.message || "Login failed.")
+        loginFailure(
+          error.response?.data?.message ||
+            error.message ||
+            "Login failed.",
+        )
       );
     }
   };

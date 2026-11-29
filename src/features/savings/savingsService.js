@@ -1,79 +1,45 @@
-import axiosClient from "../../api/axiosClient";
+import axiosClient, {
+  getResponseData,
+  normalizeResource,
+} from "../../api/axiosClient";
 
-// ============================================================
-// SAVINGS GOALS
-// ============================================================
+const normalizeGoal = (goal) => {
+  const normalized = normalizeResource(goal);
+  return {
+    ...normalized,
+    name: goal.goalName,
+    savedAmount: goal.currentAmount,
+  };
+};
 
-export const getSavingsGoals = async (userId) => {
-  const response = await axiosClient.get(
-    `/savingsGoals?userId=${encodeURIComponent(userId)}`
-  );
+const toApiGoal = (goal) => ({
+  goalName: goal.goalName || goal.name,
+  targetAmount: goal.targetAmount,
+  targetDate: goal.targetDate,
+});
 
-  return response.data;
+export const getSavingsGoals = async () => {
+  const response = await axiosClient.get("/savings-goals");
+  return getResponseData(response).map(normalizeGoal);
 };
 
 export const createSavingsGoal = async (goalData) => {
   const response = await axiosClient.post(
-    "/savingsGoals",
-    goalData
+    "/savings-goals",
+    toApiGoal(goalData),
   );
-
-  return response.data;
+  return normalizeGoal(getResponseData(response));
 };
 
-export const updateSavingsGoal = async (
-  goalId,
-  goalData
-) => {
-  const response = await axiosClient.patch(
-    `/savingsGoals/${goalId}`,
-    goalData
+export const updateSavingsGoal = async (goalId, goalData) => {
+  const response = await axiosClient.put(
+    `/savings-goals/${goalId}`,
+    toApiGoal(goalData),
   );
-
-  return response.data;
+  return normalizeGoal(getResponseData(response));
 };
 
 export const deleteSavingsGoal = async (goalId) => {
-  await axiosClient.delete(
-    `/savingsGoals/${goalId}`
-  );
-
+  await axiosClient.delete(`/savings-goals/${goalId}`);
   return goalId;
-};
-
-// ============================================================
-// SAVINGS CONTRIBUTIONS
-// ============================================================
-
-export const getSavingsContributions = async (
-  userId
-) => {
-  const response = await axiosClient.get(
-    `/savingsContributions?userId=${encodeURIComponent(
-      userId
-    )}`
-  );
-
-  return response.data;
-};
-
-export const createSavingsContribution = async (
-  contributionData
-) => {
-  const response = await axiosClient.post(
-    "/savingsContributions",
-    contributionData
-  );
-
-  return response.data;
-};
-
-export const deleteSavingsContribution = async (
-  contributionId
-) => {
-  await axiosClient.delete(
-    `/savingsContributions/${contributionId}`
-  );
-
-  return contributionId;
 };

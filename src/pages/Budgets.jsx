@@ -392,9 +392,9 @@ function Budgets() {
 
     const limit = Number(formData.limit);
 
-    if (!limit || limit <= 0) {
+    if (!Number.isFinite(limit) || limit < 1) {
       setFormError(
-        "Budget limit must be greater than ₹0."
+        "Budget limit must be at least ₹1."
       );
       return;
     }
@@ -415,7 +415,6 @@ function Budgets() {
     }
 
     const budgetData = {
-      userId: user.id,
       categoryId: formData.categoryId,
       month: formData.month,
       limit,

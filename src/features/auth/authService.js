@@ -1,118 +1,39 @@
-import axiosClient from "../../api/axiosClient";
-
-/* ============================================================
-   GET ALL USERS
-============================================================ */
+import axiosClient, {
+  getResponseData,
+  normalizeResource,
+} from "../../api/axiosClient";
 
 export const getUsers = async () => {
-  const response = await axiosClient.get(
-    "/users"
-  );
-
-  return response.data;
+  const response = await axiosClient.get("/users");
+  return getResponseData(response).map(normalizeResource);
 };
 
-/* ============================================================
-   LOGIN
-============================================================ */
+export const loginUser = async (email, password) => {
+  const response = await axiosClient.post("/auth/login", { email, password });
+  const { token, user } = getResponseData(response);
+  const normalizedUser = normalizeResource(user);
 
-export const loginUser = async (
-  email,
-  password
-) => {
-  const response = await axiosClient.get(
-    `/users?email=${encodeURIComponent(
-      email
-    )}&password=${encodeURIComponent(
-      password
-    )}`
-  );
-
-  /* ----------------------------------------------------------
-     INVALID CREDENTIALS
-  ---------------------------------------------------------- */
-
-  if (response.data.length === 0) {
-    throw new Error(
-      "Invalid email or password"
-    );
-  }
-
-  const user = response.data[0];
-
-  /* ----------------------------------------------------------
-     ACCOUNT STATUS CHECK
-  ---------------------------------------------------------- */
-
-  if (user.status !== "ACTIVE") {
-    throw new Error(
-      "Your account is inactive. Please contact the administrator."
-    );
-  }
-
-  /* ----------------------------------------------------------
-     LOGIN SUCCESS
-  ---------------------------------------------------------- */
-
-  return user;
+  localStorage.setItem("wealthtrack_token", token);
+  localStorage.setItem("wealthtrack_user", JSON.stringify(normalizedUser));
+  return normalizedUser;
 };
 
-/* ============================================================
-   SIGNUP
-============================================================ */
-
-export const signupUser = async (
-  userData
-) => {
-  const existingUsers =
-    await axiosClient.get(
-      `/users?email=${encodeURIComponent(
-        userData.email
-      )}`
-    );
-
-  if (existingUsers.data.length > 0) {
-    throw new Error(
-      "Email already registered"
-    );
-  }
-
-  const response =
-    await axiosClient.post(
-      "/users",
-      userData
-    );
-
-  return response.data;
+export const logoutUser = () => {
+  localStorage.removeItem("wealthtrack_token");
+  localStorage.removeItem("wealthtrack_user");
 };
 
-/* ============================================================
-   UPDATE USER
-============================================================ */
-
-export const updateUser = async (
-  userId,
-  userData
-) => {
-  const response =
-    await axiosClient.patch(
-      `/users/${userId}`,
-      userData
-    );
-
-  return response.data;
+export const signupUser = async (userData) => {
+  const response = await axiosClient.post("/auth/register", userData);
+  return normalizeResource(getResponseData(response));
 };
 
-/* ============================================================
-   DELETE USER
-============================================================ */
+export const updateUser = async (userId, userData) => {
+  const response = await axiosClient.put(`/users/${userId}`, userData);
+  return normalizeResource(getResponseData(response));
+};
 
-export const deleteUser = async (
-  userId
-) => {
-  await axiosClient.delete(
-    `/users/${userId}`
-  );
-
+export const deleteUser = async (userId) => {
+  await axiosClient.delete(`/users/${userId}`);
   return userId;
 };

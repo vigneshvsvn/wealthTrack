@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../features/auth/authSlice";
+import { logoutUser } from "../../features/auth/authService";
 
 /* ============================================================
    NORMAL USER NAVIGATION
@@ -74,6 +75,7 @@ function Sidebar() {
   ========================================================== */
 
   const handleLogout = () => {
+    logoutUser();
     dispatch(logout());
 
     navigate("/login", {
